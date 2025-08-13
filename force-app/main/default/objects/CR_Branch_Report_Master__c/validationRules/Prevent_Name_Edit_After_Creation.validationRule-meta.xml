@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Name_Edit_After_Creation</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF(OR(AND( NOT(ISNEW()), ISCHANGED(Name)), AND( NOT(ISNEW()  ),ISCHANGED(OwnerId))), TRUE,FALSE)</errorConditionFormula>
+    <errorMessage>Branch Report Master Name and Owner cannot be changed</errorMessage>
+</ValidationRule>

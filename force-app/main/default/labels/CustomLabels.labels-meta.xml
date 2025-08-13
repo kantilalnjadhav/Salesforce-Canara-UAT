@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>CR_SIP_Domain</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CR SIP Domain</shortDescription>
+        <value>@webrtc.kfintech.com</value>
+    </labels>
+    <labels>
+        <fullName>CR_SIP_Prefix</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CR SIP Prefix</shortDescription>
+        <value>35</value>
+    </labels>
+    <labels>
+        <fullName>Dummy_Contact</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Dummy Contact</shortDescription>
+        <value>003Bg00000KEX2DIAX</value>
+    </labels>
+    <labels>
+        <fullName>Dummy_Folio</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Dummy_Folio</shortDescription>
+        <value>1234567890</value>
+    </labels>
+    <labels>
+        <fullName>Error_Log_Record_Type_Id</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error Log Record Type Id</shortDescription>
+        <value>012Bg000001VsgHIAS</value>
+    </labels>
+    <labels>
+        <fullName>LunchBreakTime</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LunchBreakTime</shortDescription>
+        <value>20</value>
+    </labels>
+    <labels>
+        <fullName>ShortBreakEvening</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ShortBreakEvening</shortDescription>
+        <value>20</value>
+    </labels>
+    <labels>
+        <fullName>ShortBreakMorning</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ShortBreakMorning</shortDescription>
+        <value>20</value>
+    </labels>
+    <labels>
+        <fullName>Subject_to_avoid_endless_loop</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Subject to avoid endless loop</shortDescription>
+        <value>Your Support Request Has Been Received - Case #</value>
+    </labels>
+    <labels>
+        <fullName>wrapup</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>wrapup</shortDescription>
+        <value>60</value>
+    </labels>
+</CustomLabels>

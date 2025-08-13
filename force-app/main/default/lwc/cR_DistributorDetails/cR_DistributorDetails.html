@@ -1,0 +1,114 @@
+<template>
+    <div class="slds-m-around_medium">
+        <div class="custom-header">
+            <!-- Title with Icon -->
+            <div class="title-container">
+                <lightning-icon icon-name="standard:client" size="small" class="slds-m-right_x-small"></lightning-icon>
+                <h2 class="custom-title">Distributor Information</h2>
+            </div>
+            <template if:true={isdistributor}>
+                <div class="search-container">
+                    <lightning-input
+                        type="text"
+                        placeholder="Enter ARN Number for Distributor search"
+                        variant="label-hidden"
+                        value={name}
+                        onchange={handleInputChange}
+                        class="custom-input">
+                    </lightning-input>
+
+                    <lightning-button class="custombutton" label="Search" stretch=true variant="brand" onclick={handleSearch}></lightning-button>
+                    <!-- <lightning-button class="custombutton" label="Reset" variant="neutral" onclick={resetMaps}></lightning-button> -->
+
+                </div>
+            </template>
+        </div>
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </template>
+        <template if:false={isLoading}>    
+            <div class="slds-grid slds-wrap slds-gutters">
+                <div class="slds-col slds-size_1-of-2">
+                <!-- <div class="table-title">Distributor Details</div>-->
+                <lightning-card title="Distributor Details">
+                    <template if:true={DistributorDetailsData.length}>
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Distributor Details</th>
+                                    <th> </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={DistributorDetailsData} for:item="detail">
+                                    <tr key={detail.key}>
+                                        <td>{detail.field}</td>
+                                        <td>{detail.value}</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </template>
+                    <template if:false={DistributorDetailsData.length}>
+                                    <p>No Distributor Details available.</p>
+                                </template>
+                </lightning-card>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <!--<div class="table-title">Bank Details</div>-->
+                    <lightning-card title="Bank Details">
+                    <template if:true={DistributorBankDetailsData.length}>
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Bank Details</th>
+                                    <th>Primary</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={DistributorBankDetailsData} for:item="detail">
+                                    <tr key={detail.key}>
+                                        <td>{detail.field}</td>
+                                        <td>{detail.value}</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </template>
+                    <template if:false={DistributorBankDetailsData.length}>
+                                    <p>No Distributor Bank Details available.</p>
+                                </template>
+                    </lightning-card>
+                </div>
+                <div class="slds-col slds-size_1-of-1">
+                
+                <lightning-card title="Self Declaration Details">
+                    <template if:true={DistributorSelfDeclarationDetailsData.length}>
+                        <table class="declaration-table"> 
+                            <thead>
+                                <tr>
+                                    <th>From Year</th>
+                                    <th>To Year</th>
+                                    <th>Received Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={DistributorSelfDeclarationDetailsData} for:item="row">
+                                    <tr key={row.fromYear}>
+                                        <td>{row.fromYear}</td>
+                                        <td>{row.toYear}</td>
+                                        <td>{row.receivedDate}</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </template>
+                    <template if:false={DistributorSelfDeclarationDetailsData.length}>
+                                    <p>No Self Declaration Details available.</p>
+                                </template>
+                </lightning-card>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,62 @@
+<template>
+    <div class="slds-m-around_medium">
+        <lightning-card title="Bank Details" icon-name="standard:person_account">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+            <template if:false={isLoading}>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <template if:true={bankDetailsData.length}>
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 40%;">Field</th>
+                                        <th style="width: 60%;">Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={bankDetailsData} for:item="detail">
+                                        <tr key={detail.key}>
+                                            <td>{detail.field}</td>
+                                            <td>{detail.value}</td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </template>
+                        <template if:false={bankDetailsData.length}>
+                            <p>No Bank Details available.</p>
+                        </template>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <template if:true={bankDetailsData.length}>
+                            <lightning-card title="Multiple Bank Registration Details">
+                                    <lightning-datatable
+                                        key-field="key"
+                                        data={multipleBankData}
+                                        columns={multipleBankColumns}
+                                        hide-checkbox-column>
+                                    </lightning-datatable>
+                                <template if:false={multipleBankData.length}>
+                                    <p class="slds-align_absolute-center slds-m-around_small">No Multiple Bank Registration Details available.</p>
+                                </template>
+                            </lightning-card>
+                            <lightning-card title="Corporate Document">
+                                    <lightning-datatable
+                                        key-field="key"
+                                        data={corporateDocumentData}
+                                        columns={corporateDocumentColumns}
+                                        hide-checkbox-column>
+                                    </lightning-datatable>
+                                <template if:false={corporateDocumentData.length}>
+                                    <p class="slds-align_absolute-center slds-m-around_small">No Corporate Document Data available.</p>
+                                </template>
+                            </lightning-card>
+                        </template>
+                    </div>
+                </div>
+            </template>
+        </lightning-card>
+    </div>
+</template>

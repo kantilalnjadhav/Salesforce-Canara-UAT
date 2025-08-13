@@ -1,0 +1,16 @@
+.tabsetLabel{
+  background-color: #019bb62e;
+  font-size: 13px;
+}
+
+.textlabel{
+  font-size: 13px;
+}
+
+:host{
+  //--slds-s-navigation-color-background: #019bb66e;
+  --slds-s-navigation-color-background: #019bb62e;
+  --slds-s-navigation-color-background-hover: #ffffff;
+  --slds-s-navigation-color: #000000;
+  --slds-s-navigation-color-active: #000000;
+}

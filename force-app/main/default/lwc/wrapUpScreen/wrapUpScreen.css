@@ -1,0 +1,89 @@
+.wrap-up-container {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.content-wrapper {
+    width: 100%;
+    max-width: 300px;
+    padding: 1rem;
+	margin-top: 8rem;
+}
+
+.header-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    white-space: nowrap; /* Keeps text in single line */
+}
+
+.timer-icon {
+    --sds-c-icon-color-background: #4CAF50; /* Green color for icon */
+}
+
+.title {
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: #2d2d2d;
+    line-height: normal;
+}
+
+.timer-section {
+    padding: 1rem 0;
+}
+
+.time-label {
+    font-size: 0.875rem;
+    color: #706e6b;
+    margin-bottom: 1rem;
+}
+
+.time-display {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #2d2d2d;
+}
+.button-section {
+    margin-top: 2rem;
+}
+
+.wrap-up-container {
+    padding: 1rem;
+    text-align: center;
+}
+
+.timer-section {
+    margin-bottom: 1rem;
+}
+
+.timer-normal {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #0070d2;
+}
+
+.timer-breach {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #c23934;
+}
+
+.status-text {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+}
+
+.breach-warning {
+    color: #c23934;
+    margin-top: 0.5rem;
+    font-weight: bold;
+}
+
+.button-section {
+    margin-top: 1rem;
+}

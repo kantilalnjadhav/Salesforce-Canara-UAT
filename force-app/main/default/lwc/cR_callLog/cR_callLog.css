@@ -1,0 +1,44 @@
+.custom-container{
+	color : black;
+}
+
+.custom-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #0070d2; /* Blue background */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    margin-left: -5px;
+}
+
+.red-icon .slds-icon {
+    fill: red !important;
+}
+.red-icon svg {
+    fill: red !important;
+}
+.red-utility-icon {
+    --slds-c-icon-color-foreground-default: #df3d17 !important;
+}
+.red-background-icon{
+    --sds-c-icon-color-background: #CB0015;
+        padding: 0.3rem;
+}
+/*.slds-icon-text-default{
+     --slds-c-icon-color-foreground-default: #df3d17 !important;
+}*/
+.slds-icon-text-red {
+    --slds-c-icon-color-foreground-default: #df3d17 !important;
+}
+
+.slds-icon-text-blue {
+    --slds-c-icon-color-foreground-default: #0070d2 !important;
+}
+.slds-icon-text-green{
+        --slds-c-icon-color-foreground-default: #33e94b !important;
+}

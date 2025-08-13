@@ -1,0 +1,54 @@
+<template>
+   <lightning-card title="Investor Details" icon-name="standard:user">
+        <div class="slds-m-around_medium">
+            <template if:false={isdistributorSearch}>
+        <lightning-tabset variant="scoped" class="tabsetLabel slds-active" active-tab-value={activeTabValue}>
+                <lightning-tab data-id="investorProfile" class="textlabel" label="Investor Profile" value="investorProfile" icon-name="standard:customers" onactive={handleActive}>
+                    <!-- <c-c-r_-investorprofiledetails folio-number="1078574332"></c-c-r_-investorprofiledetails> -->
+                    <c-c-r_-investorprofiledetails folio-number={selectedFolio} data-id="investorProfile" onagentcodeevt={handleagentCodeEvt}></c-c-r_-investorprofiledetails>
+                </lightning-tab>
+                <lightning-tab data-id="schemeDetails" class="textlabel" label="Scheme Details" value="schemeDetails" onactive={handleActive} icon-name="standard:opportunity_contact_role">
+                    <c-c-r_-scheme-details scheme-data={schemeData} folio-number={selectedFolio}></c-c-r_-scheme-details>
+                </lightning-tab>
+                <lightning-tab data-id="bankDetails" class="textlabel" label="Bank Details" value="bankDetails" onactive={handleActive} icon-name="standard:person_account">
+                    <c-c-r_-investor-bank-details folio-number={selectedFolio} data-id="bankDetails"></c-c-r_-investor-bank-details>
+                    <!--<c-c-r_-investor-bank-details folio-number="1078574332"></c-c-r_-investor-bank-details>-->
+                </lightning-tab>
+                <lightning-tab data-id="distributorDetails" class="textlabel" label="Distributor Details" value="distributorDetails" onactive={handleActive} icon-name="standard:client">
+                    <c-c-r_-distributor-details isdistributor={isdistributorSearch} arn-code={agentCode}></c-c-r_-distributor-details>
+                </lightning-tab>
+                <!--<lightning-tab data-id="selfDeclaration" class="textlabel" label="Self-Declaration Details" value="selfDeclaration" onactive={handleActive}>
+                    <p class="slds-align_absolute-center">This is the Self-Declaration Details content.</p>
+                </lightning-tab>-->
+                <lightning-tab data-id="sipDetails" class="textlabel" label="SIP Details" value="sipDetails" onactive={handleActive} icon-name="standard:investment_account">
+                    <c-c-r_-s-i-p-details-tab folio-number = {selectedFolio} data-tab="sipDetails"></c-c-r_-s-i-p-details-tab>
+                    <!-- <c-c-r_-trans-act-details folio-number = "19963970292" ></c-c-r_-trans-act-details > -->
+                </lightning-tab>
+                <lightning-tab data-id="sipRegistrationTracker" class="textlabel" label="SIP Registration Tracker" value="sipRegistrationTracker" onactive={handleActive} icon-name="standard:high_velocity_sales">
+                    <c-c-r_-s-i-p-registration-tracker-tab folio-number = {selectedFolio} data-tab="sipRegistrationTracker"></c-c-r_-s-i-p-registration-tracker-tab>
+                </lightning-tab>
+                <lightning-tab data-id="nctQuery" class="textlabel" label="NCT Query" value="nctQuery" onactive={handleActive} icon-name="standard:live_chat_visitor">
+                    <!-- <p class="slds-align_absolute-center">This is the NCT Query content.</p> -->
+                    <!-- <c-c-r_-n-c-t-query folio-number={selectedFolio} data-tab="nctQuery" ></c-c-r_-n-c-t-query> -->
+                </lightning-tab>
+                <!--<lightning-tab data-id="accountStatement" class="textlabel" label="Account Statement" value="accountStatement" onactive={handleActive}>
+                    <p class="slds-align_absolute-center">This is the Account Statement content.</p>
+                </lightning-tab>
+                <lightning-tab data-id="capitalGainLoss" class="textlabel" label="Capital Gain / Loss Statement" value="capitalGainLoss" onactive={handleActive}>
+                    <p class="slds-align_absolute-center">This is the Capital Gain / Loss Statement content.</p>
+                </lightning-tab>
+                <lightning-tab data-id="arnStatement" class="textlabel" label="ARN-based Statement" value="arnStatement" onactive={handleActive}>
+                    <p class="slds-align_absolute-center">This is the ARN-based Statement content.</p>
+                </lightning-tab>-->
+        </lightning-tabset>
+            </template>
+            <template if:true={isdistributorSearch}>
+         <lightning-tabset variant="scoped" class="tabsetLabel slds-active" active-tab-value={activeTabValue}>
+             <lightning-tab data-id="distributorDetails" class="textlabel" label="Distributor Details" value="distributorDetails" onactive={handleActive} icon-name="standard:client">
+                    <c-c-r_-distributor-details isdistributor={isdistributorSearch}></c-c-r_-distributor-details>
+                </lightning-tab>
+            </lightning-tabset>
+             </template>   
+        </div>
+    </lightning-card> 
+</template>

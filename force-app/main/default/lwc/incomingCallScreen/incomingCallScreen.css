@@ -1,0 +1,153 @@
+.incoming-call-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    height: 450px;
+    width: 280px; 
+    background-color: #002244; /* Navy blue background */
+    color: white;
+    padding: 20px;
+}
+
+.top-section {
+    text-align: center;
+    margin-top: 60px;
+}
+
+.caller-icon {
+    margin-bottom: 20px;
+}
+
+.call-info h2 {
+    font-size: 24px;
+    margin: 10px 0;
+}
+
+.call-info p {
+    font-size: 18px;
+    color: #aaa;
+}
+
+.bottom-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 40px;
+    padding: 0 30px;
+}
+
+.action-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    font-size: 0;
+    cursor: pointer;
+    
+}
+
+.red-button {
+    background-color: red;
+    color: white;
+}
+
+.green-button {
+    background-color: green;
+    color: white;
+}
+
+.action-button lightning-icon {
+    fill: white;
+    width: 40px;
+    height: 40px;
+}
+
+.mute-button {
+    background-color: #3a3a3a;
+    color: var(--mute-icon-color, white);
+}
+
+.mute-button.muted {
+    background-color: white;
+    color: lightblack;
+}
+
+.call-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.top-right-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.case-button {
+    background-color: #0070d2; 
+    color: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+}
+
+/* .case-button lightning-icon {
+    width: 10px;
+    height: 10px;
+} */
+
+.add-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+.hold-active {
+    background-color: #D3D3D3 !important; /* Grey background */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+     /*--slds-c-icon-color-foreground: #ff9900;*/
+}
+
+/* Ensure the pause icon (SVG inside lightning-icon) has black color */
+.hold-active lightning-icon svg {
+    fill: black !important; /* Force pause bars to be black */
+}
+
+.hold-inactive {
+    background-color: #3a3a3a !important; /* Dark background */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /*--slds-c-icon-color-foreground: #ffffff;*/
+}
+
+/* Default white color for inactive state */
+.hold-inactive lightning-icon svg {
+    fill: white !important; /* Keep pause bars white when not on hold */
+}
+.acceptbuttoncenter{
+    padding-left: 50px;
+}
+.disabled-button {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #8f8787;
+    pointer-events: none; /* Prevents any click events */
+}

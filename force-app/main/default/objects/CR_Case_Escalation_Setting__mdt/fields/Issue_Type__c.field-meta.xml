@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Issue_Type__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Issue Type</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Broker Related</fullName>
+                <default>true</default>
+                <label>Broker Related</label>
+            </value>
+            <value>
+                <fullName>Compensation</fullName>
+                <default>false</default>
+                <label>Compensation</label>
+            </value>
+            <value>
+                <fullName>Data Entry Error</fullName>
+                <default>false</default>
+                <label>Data Entry Error</label>
+            </value>
+            <value>
+                <fullName>Demat Related</fullName>
+                <default>false</default>
+                <label>Demat Related</label>
+            </value>
+            <value>
+                <fullName>Digital Promotion</fullName>
+                <default>false</default>
+                <label>Digital Promotion</label>
+            </value>
+            <value>
+                <fullName>Dividend Related</fullName>
+                <default>false</default>
+                <label>Dividend Related</label>
+            </value>
+            <value>
+                <fullName>Feedback</fullName>
+                <default>false</default>
+                <label>Feedback</label>
+            </value>
+            <value>
+                <fullName>General Requests</fullName>
+                <default>false</default>
+                <label>General Requests</label>
+            </value>
+            <value>
+                <fullName>Investor Profile</fullName>
+                <default>false</default>
+                <label>Investor Profile</label>
+            </value>
+            <value>
+                <fullName>I-SIP Related</fullName>
+                <default>false</default>
+                <label>I-SIP Related</label>
+            </value>
+            <value>
+                <fullName>KYC Related</fullName>
+                <default>false</default>
+                <label>KYC Related</label>
+            </value>
+            <value>
+                <fullName>Letters</fullName>
+                <default>false</default>
+                <label>Letters</label>
+            </value>
+            <value>
+                <fullName>Lien Related</fullName>
+                <default>false</default>
+                <label>Lien Related</label>
+            </value>
+            <value>
+                <fullName>Literature Request</fullName>
+                <default>false</default>
+                <label>Literature Request</label>
+            </value>
+            <value>
+                <fullName>NAV Applicability</fullName>
+                <default>false</default>
+                <label>NAV Applicability</label>
+            </value>
+            <value>
+                <fullName>NFO Related</fullName>
+                <default>false</default>
+                <label>NFO Related</label>
+            </value>
+            <value>
+                <fullName>Old Scheme Related</fullName>
+                <default>false</default>
+                <label>Old Scheme Related</label>
+            </value>
+            <value>
+                <fullName>Online Related</fullName>
+                <default>false</default>
+                <label>Online Related</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <label>Others</label>
+            </value>
+            <value>
+                <fullName>Out Bound Activity</fullName>
+                <default>false</default>
+                <label>Out Bound Activity</label>
+            </value>
+            <value>
+                <fullName>Procedure</fullName>
+                <default>false</default>
+                <label>Procedure</label>
+            </value>
+            <value>
+                <fullName>Purchase Related</fullName>
+                <default>false</default>
+                <label>Purchase Related</label>
+            </value>
+            <value>
+                <fullName>Redemption Related</fullName>
+                <default>false</default>
+                <label>Redemption Related</label>
+            </value>
+            <value>
+                <fullName>Refund Related</fullName>
+                <default>false</default>
+                <label>Refund Related</label>
+            </value>
+            <value>
+                <fullName>Revalidation Related</fullName>
+                <default>false</default>
+                <label>Revalidation Related</label>
+            </value>
+            <value>
+                <fullName>SIP Related</fullName>
+                <default>false</default>
+                <label>SIP Related</label>
+            </value>
+            <value>
+                <fullName>SOA Related</fullName>
+                <default>false</default>
+                <label>SOA Related</label>
+            </value>
+            <value>
+                <fullName>Social Media</fullName>
+                <default>false</default>
+                <label>Social Media</label>
+            </value>
+            <value>
+                <fullName>STP Related</fullName>
+                <default>false</default>
+                <label>STP Related</label>
+            </value>
+            <value>
+                <fullName>Switch Related</fullName>
+                <default>false</default>
+                <label>Switch Related</label>
+            </value>
+            <value>
+                <fullName>SWP Related</fullName>
+                <default>false</default>
+                <label>SWP Related</label>
+            </value>
+            <value>
+                <fullName>TDS Related</fullName>
+                <default>false</default>
+                <label>TDS Related</label>
+            </value>
+            <value>
+                <fullName>Transmission Related</fullName>
+                <default>false</default>
+                <label>Transmission Related</label>
+            </value>
+            <value>
+                <fullName>Unclaimed Related</fullName>
+                <default>false</default>
+                <label>Unclaimed Related</label>
+            </value>
+            <value>
+                <fullName>SEBI/IV/Others</fullName>
+                <default>false</default>
+                <label>SEBI/IV/Others</label>
+            </value>
+            <value>
+                <fullName>Test Issue</fullName>
+                <default>false</default>
+                <label>Test Issue</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

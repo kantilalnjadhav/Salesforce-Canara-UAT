@@ -1,0 +1,77 @@
+<template>
+    <div class="slds-m-around_medium">
+        <lightning-card title="Scheme Details" icon-name="standard:opportunity_contact_role">
+            <template if:true={schemeData.length}>
+                <div style="overflow-x: auto; overflow-y: auto; max-height: 400px; max-width: 100%;">
+                    <!-- <lightning-datatable
+                        key-field="scheme"
+                        data={schemeData}
+                        columns={schemecolumns}
+                        hide-checkbox-column>
+                    </lightning-datatable> -->
+                    <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-table_fixed-layout">
+                        <thead>
+                            <tr>
+                                <th scope="col"></th>
+                                <th scope="col" style="width:500px ; text-align: left;">Scheme</th>
+                                <th scope="col" style="text-align: left;">Invest Amount</th>
+                                <th scope="col" style="text-align: left;">Nav Date</th>
+                                <th scope="col" style="text-align: left;">Current NAV</th>
+                                <th scope="col" style="text-align: left;">Balance Units</th>
+                                <th scope="col" style="text-align: left;">Current Amount</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <template for:each={schemeData} for:item="row">
+                                <tr key={row.scheme}>
+                                    <td>
+                                        <template lwc:if={row.selectedscheme}>
+                                        <button class="accordion slds-button slds-button_icon" onclick={unselectedAction} data-id={row.scheme}>
+                                        <svg class="slds-button__icon slds-button__icon_-small" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#dash"></use>
+                                        </svg>
+                                        </button>
+                                        </template>
+                                        <template lwc:else >
+                                        <button class="accordion slds-button slds-button_icon" onclick={toggleAccordion} data-id={row.scheme}>
+                                        <svg class="slds-button__icon slds-button__icon_-small" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#add"></use>
+                                        </svg>
+                                            </button>
+                                        </template>
+
+                                        
+                            
+                                    </td>
+                                    <td>{row.SchemeFullName}</td>
+                                    <td>{row.investAmount}</td>
+                                    <td>{row.navDate}</td>
+                                    <td>{row.currentNAV}</td>
+                                    <td>{row.balanceUnits}</td>
+                                    <td>{row.currentAmount}</td>
+
+
+                                </tr>
+                                <template if:true={row.selectedscheme}>
+                                <tr key={row.scheme}>
+                                    <td colspan="7">
+                                    <c-c-r_-trans-act-details folio-number ={folioNumber} scheme={row.shortscheme} ></c-c-r_-trans-act-details >
+                                    </td>
+                                </tr>
+                                    
+                                </template>
+
+                            </template>
+
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+            <template if:false={schemeData.length}>
+                <p>No scheme details available</p>
+            </template>
+        </lightning-card>
+    </div>      
+</template>

@@ -1,0 +1,844 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Description__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Description</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>AUM-Transfer/Merger</fullName>
+                <default>true</default>
+                <label>AUM-Transfer/Merger</label>
+            </value>
+            <value>
+                <fullName>Broker Empanelment request</fullName>
+                <default>false</default>
+                <label>Broker Empanelment request</label>
+            </value>
+            <value>
+                <fullName>Brokerage Query</fullName>
+                <default>false</default>
+                <label>Brokerage Query</label>
+            </value>
+            <value>
+                <fullName>Brokerage Statement</fullName>
+                <default>false</default>
+                <label>Brokerage Statement</label>
+            </value>
+            <value>
+                <fullName>Change / Updation of Broker nominee details</fullName>
+                <default>false</default>
+                <label>Change / Updation of Broker nominee details</label>
+            </value>
+            <value>
+                <fullName>Change of Broker Code</fullName>
+                <default>false</default>
+                <label>Change of Broker Code</label>
+            </value>
+            <value>
+                <fullName>CHANGE/Updation of broker bank details</fullName>
+                <default>false</default>
+                <label>CHANGE/Updation of broker bank details</label>
+            </value>
+            <value>
+                <fullName>Discrepancy in brokerage payout</fullName>
+                <default>false</default>
+                <label>Discrepancy in brokerage payout</label>
+            </value>
+            <value>
+                <fullName>Distributor Related (Brokerage/ SD/ Empanelment) Query</fullName>
+                <default>false</default>
+                <label>Distributor Related (Brokerage/ SD/ Empanelment) Query</label>
+            </value>
+            <value>
+                <fullName>EUIN Remediation</fullName>
+                <default>false</default>
+                <label>EUIN Remediation</label>
+            </value>
+            <value>
+                <fullName>GST Invoice - Original</fullName>
+                <default>false</default>
+                <label>GST Invoice - Original</label>
+            </value>
+            <value>
+                <fullName>GST Tax Invoice Upload</fullName>
+                <default>false</default>
+                <label>GST Tax Invoice Upload</label>
+            </value>
+            <value>
+                <fullName>Income statement</fullName>
+                <default>false</default>
+                <label>Income statement</label>
+            </value>
+            <value>
+                <fullName>Non receipt of brokerage payment</fullName>
+                <default>false</default>
+                <label>Non receipt of brokerage payment</label>
+            </value>
+            <value>
+                <fullName>Self declaration by brokers</fullName>
+                <default>false</default>
+                <label>Self declaration by brokers</label>
+            </value>
+            <value>
+                <fullName>Compensation</fullName>
+                <default>false</default>
+                <label>Compensation</label>
+            </value>
+            <value>
+                <fullName>Data Entry error</fullName>
+                <default>false</default>
+                <label>Data Entry error</label>
+            </value>
+            <value>
+                <fullName>Data Entry Error _Financial Impact</fullName>
+                <default>false</default>
+                <label>Data Entry Error _Financial Impact</label>
+            </value>
+            <value>
+                <fullName>Data Entry Error _Non-Financial Impact</fullName>
+                <default>false</default>
+                <label>Data Entry Error _Non-Financial Impact</label>
+            </value>
+            <value>
+                <fullName>Demat issue</fullName>
+                <default>false</default>
+                <label>Demat issue</label>
+            </value>
+            <value>
+                <fullName>Redemption in DeMAT folio</fullName>
+                <default>false</default>
+                <label>Redemption in DeMAT folio</label>
+            </value>
+            <value>
+                <fullName>Converted physical to online</fullName>
+                <default>false</default>
+                <label>Converted physical to online</label>
+            </value>
+            <value>
+                <fullName>Digital Promotion</fullName>
+                <default>false</default>
+                <label>Digital Promotion</label>
+            </value>
+            <value>
+                <fullName>Distributor - Self Service SOA option</fullName>
+                <default>false</default>
+                <label>Distributor - Self Service SOA option</label>
+            </value>
+            <value>
+                <fullName>WhatsApp Promotion</fullName>
+                <default>false</default>
+                <label>WhatsApp Promotion</label>
+            </value>
+            <value>
+                <fullName>Dividend Not Received</fullName>
+                <default>false</default>
+                <label>Dividend Not Received</label>
+            </value>
+            <value>
+                <fullName>Dividend Transfer Plan</fullName>
+                <default>false</default>
+                <label>Dividend Transfer Plan</label>
+            </value>
+            <value>
+                <fullName>WOCAS _Voice of Inv / Part</fullName>
+                <default>false</default>
+                <label>WOCAS _Voice of Inv / Part</label>
+            </value>
+            <value>
+                <fullName>Appreciation Calls/ Email</fullName>
+                <default>false</default>
+                <label>Appreciation Calls/ Email</label>
+            </value>
+            <value>
+                <fullName>NAV Enquiry</fullName>
+                <default>false</default>
+                <label>NAV Enquiry</label>
+            </value>
+            <value>
+                <fullName>Valuation</fullName>
+                <default>false</default>
+                <label>Valuation</label>
+            </value>
+            <value>
+                <fullName>Aadhaar PAN linking Status</fullName>
+                <default>false</default>
+                <label>Aadhaar PAN linking Status</label>
+            </value>
+            <value>
+                <fullName>Change in tax status</fullName>
+                <default>false</default>
+                <label>Change in tax status</label>
+            </value>
+            <value>
+                <fullName>FATCA &amp; UBO updation</fullName>
+                <default>false</default>
+                <label>FATCA &amp; UBO updation</label>
+            </value>
+            <value>
+                <fullName>Folio consolidation</fullName>
+                <default>false</default>
+                <label>Folio consolidation</label>
+            </value>
+            <value>
+                <fullName>Form 15h or 15g</fullName>
+                <default>false</default>
+                <label>Form 15h or 15g</label>
+            </value>
+            <value>
+                <fullName>HUF Investments</fullName>
+                <default>false</default>
+                <label>HUF Investments</label>
+            </value>
+            <value>
+                <fullName>Minor to Major</fullName>
+                <default>false</default>
+                <label>Minor to Major</label>
+            </value>
+            <value>
+                <fullName>Multiple Bank Registration in folio</fullName>
+                <default>false</default>
+                <label>Multiple Bank Registration in folio</label>
+            </value>
+            <value>
+                <fullName>Nomination Registration/Cancellation/Change</fullName>
+                <default>false</default>
+                <label>Nomination Registration/Cancellation/Change</label>
+            </value>
+            <value>
+                <fullName>POA Registration</fullName>
+                <default>false</default>
+                <label>POA Registration</label>
+            </value>
+            <value>
+                <fullName>Updation of Bank Account No</fullName>
+                <default>false</default>
+                <label>Updation of Bank Account No</label>
+            </value>
+            <value>
+                <fullName>Updation of Email and Contact Number</fullName>
+                <default>false</default>
+                <label>Updation of Email and Contact Number</label>
+            </value>
+            <value>
+                <fullName>ISIP debited but units not allotted</fullName>
+                <default>false</default>
+                <label>ISIP debited but units not allotted</label>
+            </value>
+            <value>
+                <fullName>ISIP not registered</fullName>
+                <default>false</default>
+                <label>ISIP not registered</label>
+            </value>
+            <value>
+                <fullName>ISIP registered but A/c not debited</fullName>
+                <default>false</default>
+                <label>ISIP registered but A/c not debited</label>
+            </value>
+            <value>
+                <fullName>ISIP reversed but account debited</fullName>
+                <default>false</default>
+                <label>ISIP reversed but account debited</label>
+            </value>
+            <value>
+                <fullName>Individual KYC</fullName>
+                <default>false</default>
+                <label>Individual KYC</label>
+            </value>
+            <value>
+                <fullName>KYC Verified but not updated in KARVY</fullName>
+                <default>false</default>
+                <label>KYC Verified but not updated in KARVY</label>
+            </value>
+            <value>
+                <fullName>Non Individual KYC</fullName>
+                <default>false</default>
+                <label>Non Individual KYC</label>
+            </value>
+            <value>
+                <fullName>Letters – Legal / Regulatory / Non-Regulatory</fullName>
+                <default>false</default>
+                <label>Letters – Legal / Regulatory / Non-Regulatory</label>
+            </value>
+            <value>
+                <fullName>Pledge/Lien Marking</fullName>
+                <default>false</default>
+                <label>Pledge/Lien Marking</label>
+            </value>
+            <value>
+                <fullName>Unpledge/ Lien Invocation</fullName>
+                <default>false</default>
+                <label>Unpledge/ Lien Invocation</label>
+            </value>
+            <value>
+                <fullName>Annual Reports</fullName>
+                <default>false</default>
+                <label>Annual Reports</label>
+            </value>
+            <value>
+                <fullName>Application Form</fullName>
+                <default>false</default>
+                <label>Application Form</label>
+            </value>
+            <value>
+                <fullName>Factsheet</fullName>
+                <default>false</default>
+                <label>Factsheet</label>
+            </value>
+            <value>
+                <fullName>Transaction Slips/ Other Forms</fullName>
+                <default>false</default>
+                <label>Transaction Slips/ Other Forms</label>
+            </value>
+            <value>
+                <fullName>NAV Applicability &amp; Pay-out –Redemption</fullName>
+                <default>false</default>
+                <label>NAV Applicability &amp; Pay-out –Redemption</label>
+            </value>
+            <value>
+                <fullName>NAV Applicability Purchase: All schemes (except Liquid)</fullName>
+                <default>false</default>
+                <label>NAV Applicability Purchase: All schemes (except Liquid)</label>
+            </value>
+            <value>
+                <fullName>NAV Applicability: Purchase in Liquid Scheme</fullName>
+                <default>false</default>
+                <label>NAV Applicability: Purchase in Liquid Scheme</label>
+            </value>
+            <value>
+                <fullName>NAV Applicability: Switch</fullName>
+                <default>false</default>
+                <label>NAV Applicability: Switch</label>
+            </value>
+            <value>
+                <fullName>NFO – Data entry Error</fullName>
+                <default>false</default>
+                <label>NFO – Data entry Error</label>
+            </value>
+            <value>
+                <fullName>NFO - KYC not processed</fullName>
+                <default>false</default>
+                <label>NFO - KYC not processed</label>
+            </value>
+            <value>
+                <fullName>NFO – QC pending</fullName>
+                <default>false</default>
+                <label>NFO – QC pending</label>
+            </value>
+            <value>
+                <fullName>NFO – SOA not received</fullName>
+                <default>false</default>
+                <label>NFO – SOA not received</label>
+            </value>
+            <value>
+                <fullName>NFO – Switch cum STP not processed</fullName>
+                <default>false</default>
+                <label>NFO – Switch cum STP not processed</label>
+            </value>
+            <value>
+                <fullName>NFO – Units not allotted</fullName>
+                <default>false</default>
+                <label>NFO – Units not allotted</label>
+            </value>
+            <value>
+                <fullName>NFO Login / Purchase Issues</fullName>
+                <default>false</default>
+                <label>NFO Login / Purchase Issues</label>
+            </value>
+            <value>
+                <fullName>CCSL: Old Scheme (Any CCSL) – Unpaid</fullName>
+                <default>false</default>
+                <label>CCSL: Old Scheme (Any CCSL) – Unpaid</label>
+            </value>
+            <value>
+                <fullName>CCSL: Old Schemes (CCSL) (Canpep 1991, Canpep 1992, Canpep 1994) - Paid</fullName>
+                <default>false</default>
+                <label>CCSL: Old Schemes (CCSL) (Canpep 1991, Canpep 1992, Canpep 1994) - Paid</label>
+            </value>
+            <value>
+                <fullName>CCSL: Procedure for Transfer of shares sold by Can Bank Mutual Fund</fullName>
+                <default>false</default>
+                <label>CCSL: Procedure for Transfer of shares sold by Can Bank Mutual Fund</label>
+            </value>
+            <value>
+                <fullName>CCSL: Transfer Deed of Old Schemes lost</fullName>
+                <default>false</default>
+                <label>CCSL: Transfer Deed of Old Schemes lost</label>
+            </value>
+            <value>
+                <fullName>GIC MF: Merged Scheme Status</fullName>
+                <default>false</default>
+                <label>GIC MF: Merged Scheme Status</label>
+            </value>
+            <value>
+                <fullName>GIC MF: redeemed Scheme Status</fullName>
+                <default>false</default>
+                <label>GIC MF: redeemed Scheme Status</label>
+            </value>
+            <value>
+                <fullName>Merger scheme</fullName>
+                <default>false</default>
+                <label>Merger scheme</label>
+            </value>
+            <value>
+                <fullName>Mobile App - Login issue</fullName>
+                <default>false</default>
+                <label>Mobile App - Login issue</label>
+            </value>
+            <value>
+                <fullName>Mobile App - Purchase query</fullName>
+                <default>false</default>
+                <label>Mobile App - Purchase query</label>
+            </value>
+            <value>
+                <fullName>Online - Delay in allotment of units</fullName>
+                <default>false</default>
+                <label>Online - Delay in allotment of units</label>
+            </value>
+            <value>
+                <fullName>Online - Non receipt of Correct Pop-up message</fullName>
+                <default>false</default>
+                <label>Online - Non receipt of Correct Pop-up message</label>
+            </value>
+            <value>
+                <fullName>Online - Non receipt of transaction confirmation</fullName>
+                <default>false</default>
+                <label>Online - Non receipt of transaction confirmation</label>
+            </value>
+            <value>
+                <fullName>Online - Non receipt of URN</fullName>
+                <default>false</default>
+                <label>Online - Non receipt of URN</label>
+            </value>
+            <value>
+                <fullName>Online Redemption Query</fullName>
+                <default>false</default>
+                <label>Online Redemption Query</label>
+            </value>
+            <value>
+                <fullName>Online - SIP</fullName>
+                <default>false</default>
+                <label>Online - SIP</label>
+            </value>
+            <value>
+                <fullName>Online login issue</fullName>
+                <default>false</default>
+                <label>Online login issue</label>
+            </value>
+            <value>
+                <fullName>Online NCT</fullName>
+                <default>false</default>
+                <label>Online NCT</label>
+            </value>
+            <value>
+                <fullName>Online OTP Issue</fullName>
+                <default>false</default>
+                <label>Online OTP Issue</label>
+            </value>
+            <value>
+                <fullName>Online Preintimation SMS/ Email Comm</fullName>
+                <default>false</default>
+                <label>Online Preintimation SMS/ Email Comm</label>
+            </value>
+            <value>
+                <fullName>Online Purchase Query</fullName>
+                <default>false</default>
+                <label>Online Purchase Query</label>
+            </value>
+            <value>
+                <fullName>Online: Account debited but no confirmation</fullName>
+                <default>false</default>
+                <label>Online: Account debited but no confirmation</label>
+            </value>
+            <value>
+                <fullName>Online: Creation -User ID &amp; Password</fullName>
+                <default>false</default>
+                <label>Online: Creation -User ID &amp; Password</label>
+            </value>
+            <value>
+                <fullName>Online: Folio created but confirmation not received.</fullName>
+                <default>false</default>
+                <label>Online: Folio created but confirmation not received.</label>
+            </value>
+            <value>
+                <fullName>Online: PIN lock</fullName>
+                <default>false</default>
+                <label>Online: PIN lock</label>
+            </value>
+            <value>
+                <fullName>Online: Reset of User ID</fullName>
+                <default>false</default>
+                <label>Online: Reset of User ID</label>
+            </value>
+            <value>
+                <fullName>Online: Update of mobile and Email id</fullName>
+                <default>false</default>
+                <label>Online: Update of mobile and Email id</label>
+            </value>
+            <value>
+                <fullName>Online: URN number registration</fullName>
+                <default>false</default>
+                <label>Online: URN number registration</label>
+            </value>
+            <value>
+                <fullName>Business Retention</fullName>
+                <default>false</default>
+                <label>Business Retention</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <label>Others</label>
+            </value>
+            <value>
+                <fullName>Promotional Activity</fullName>
+                <default>false</default>
+                <label>Promotional Activity</label>
+            </value>
+            <value>
+                <fullName>Unclaimed Campaign</fullName>
+                <default>false</default>
+                <label>Unclaimed Campaign</label>
+            </value>
+            <value>
+                <fullName>Transmission Campaign</fullName>
+                <default>false</default>
+                <label>Transmission Campaign</label>
+            </value>
+            <value>
+                <fullName>NIGO Clearance</fullName>
+                <default>false</default>
+                <label>NIGO Clearance</label>
+            </value>
+            <value>
+                <fullName>Excess Credit Clearance</fullName>
+                <default>false</default>
+                <label>Excess Credit Clearance</label>
+            </value>
+            <value>
+                <fullName>Nomination Campaign</fullName>
+                <default>false</default>
+                <label>Nomination Campaign</label>
+            </value>
+            <value>
+                <fullName>Adhoc Campaigns</fullName>
+                <default>false</default>
+                <label>Adhoc Campaigns</label>
+            </value>
+            <value>
+                <fullName>Change in Contact Details</fullName>
+                <default>false</default>
+                <label>Change in Contact Details</label>
+            </value>
+            <value>
+                <fullName>Change in Nominee</fullName>
+                <default>false</default>
+                <label>Change in Nominee</label>
+            </value>
+            <value>
+                <fullName>Change of Address</fullName>
+                <default>false</default>
+                <label>Change of Address</label>
+            </value>
+            <value>
+                <fullName>Change of Bank details</fullName>
+                <default>false</default>
+                <label>Change of Bank details</label>
+            </value>
+            <value>
+                <fullName>Change of Name</fullName>
+                <default>false</default>
+                <label>Change of Name</label>
+            </value>
+            <value>
+                <fullName>Transmission</fullName>
+                <default>false</default>
+                <label>Transmission</label>
+            </value>
+            <value>
+                <fullName>Updation Of PAN</fullName>
+                <default>false</default>
+                <label>Updation Of PAN</label>
+            </value>
+            <value>
+                <fullName>Cheque Deposited by AMC</fullName>
+                <default>false</default>
+                <label>Cheque Deposited by AMC</label>
+            </value>
+            <value>
+                <fullName>Corporate Investments</fullName>
+                <default>false</default>
+                <label>Corporate Investments</label>
+            </value>
+            <value>
+                <fullName>Delay in Allotment of Units</fullName>
+                <default>false</default>
+                <label>Delay in Allotment of Units</label>
+            </value>
+            <value>
+                <fullName>Lumpsum units not allotted</fullName>
+                <default>false</default>
+                <label>Lumpsum units not allotted</label>
+            </value>
+            <value>
+                <fullName>Purchase Rejection KYC Invalid</fullName>
+                <default>false</default>
+                <label>Purchase Rejection KYC Invalid</label>
+            </value>
+            <value>
+                <fullName>Purchase transaction Not Processed</fullName>
+                <default>false</default>
+                <label>Purchase transaction Not Processed</label>
+            </value>
+            <value>
+                <fullName>Quality Check Pending</fullName>
+                <default>false</default>
+                <label>Quality Check Pending</label>
+            </value>
+            <value>
+                <fullName>Stamp Duty deduction</fullName>
+                <default>false</default>
+                <label>Stamp Duty deduction</label>
+            </value>
+            <value>
+                <fullName>STT details</fullName>
+                <default>false</default>
+                <label>STT details</label>
+            </value>
+            <value>
+                <fullName>Exit Load details</fullName>
+                <default>false</default>
+                <label>Exit Load details</label>
+            </value>
+            <value>
+                <fullName>NEFT/RTGS reject Redemption</fullName>
+                <default>false</default>
+                <label>NEFT/RTGS reject Redemption</label>
+            </value>
+            <value>
+                <fullName>Penny Drop Failed Cases</fullName>
+                <default>false</default>
+                <label>Penny Drop Failed Cases</label>
+            </value>
+            <value>
+                <fullName>Redemption amount not received due to wrong updation of A/c /non CBS A/c/Incorrect A/c type</fullName>
+                <default>false</default>
+                <label>Redemption amount not received due to wrong updation of A/c /non CBS A/c/Incorrect A/c type</label>
+            </value>
+            <value>
+                <fullName>Redemption Status enquired before the date of payment</fullName>
+                <default>false</default>
+                <label>Redemption Status enquired before the date of payment</label>
+            </value>
+            <value>
+                <fullName>Refund</fullName>
+                <default>false</default>
+                <label>Refund</label>
+            </value>
+            <value>
+                <fullName>Revalidation of Redemption/Dividend instruments</fullName>
+                <default>false</default>
+                <label>Revalidation of Redemption/Dividend instruments</label>
+            </value>
+            <value>
+                <fullName>Excess Debit</fullName>
+                <default>false</default>
+                <label>Excess Debit</label>
+            </value>
+            <value>
+                <fullName>KOTM / OTM / AOTM</fullName>
+                <default>false</default>
+                <label>KOTM / OTM / AOTM</label>
+            </value>
+            <value>
+                <fullName>SIP amount debited after cancellation</fullName>
+                <default>false</default>
+                <label>SIP amount debited after cancellation</label>
+            </value>
+            <value>
+                <fullName>SIP Amount Wrongly Captured</fullName>
+                <default>false</default>
+                <label>SIP Amount Wrongly Captured</label>
+            </value>
+            <value>
+                <fullName>SIP Cancellation Not Processed</fullName>
+                <default>false</default>
+                <label>SIP Cancellation Not Processed</label>
+            </value>
+            <value>
+                <fullName>SIP debited but units not allotted</fullName>
+                <default>false</default>
+                <label>SIP debited but units not allotted</label>
+            </value>
+            <value>
+                <fullName>SIP Erroneously Terminated</fullName>
+                <default>false</default>
+                <label>SIP Erroneously Terminated</label>
+            </value>
+            <value>
+                <fullName>SIP General Information</fullName>
+                <default>false</default>
+                <label>SIP General Information</label>
+            </value>
+            <value>
+                <fullName>SIP Investor Bank Details Mismatch</fullName>
+                <default>false</default>
+                <label>SIP Investor Bank Details Mismatch</label>
+            </value>
+            <value>
+                <fullName>SIP MFU</fullName>
+                <default>false</default>
+                <label>SIP MFU</label>
+            </value>
+            <value>
+                <fullName>SIP not registered</fullName>
+                <default>false</default>
+                <label>SIP not registered</label>
+            </value>
+            <value>
+                <fullName>SIP Pause</fullName>
+                <default>false</default>
+                <label>SIP Pause</label>
+            </value>
+            <value>
+                <fullName>SIP registration Status</fullName>
+                <default>false</default>
+                <label>SIP registration Status</label>
+            </value>
+            <value>
+                <fullName>SIP registered but A/c not debited</fullName>
+                <default>false</default>
+                <label>SIP registered but A/c not debited</label>
+            </value>
+            <value>
+                <fullName>SIP reversed but account debited</fullName>
+                <default>false</default>
+                <label>SIP reversed but account debited</label>
+            </value>
+            <value>
+                <fullName>SIP Scheme Wrongly Captured</fullName>
+                <default>false</default>
+                <label>SIP Scheme Wrongly Captured</label>
+            </value>
+            <value>
+                <fullName>SIP Top Up</fullName>
+                <default>false</default>
+                <label>SIP Top Up</label>
+            </value>
+            <value>
+                <fullName>SIP Transaction charges debited</fullName>
+                <default>false</default>
+                <label>SIP Transaction charges debited</label>
+            </value>
+            <value>
+                <fullName>Capital Gain Statement</fullName>
+                <default>false</default>
+                <label>Capital Gain Statement</label>
+            </value>
+            <value>
+                <fullName>SOA - On Request</fullName>
+                <default>false</default>
+                <label>SOA - On Request</label>
+            </value>
+            <value>
+                <fullName>SOA not received post transaction</fullName>
+                <default>false</default>
+                <label>SOA not received post transaction</label>
+            </value>
+            <value>
+                <fullName>Exit Load SOA</fullName>
+                <default>false</default>
+                <label>Exit Load SOA</label>
+            </value>
+            <value>
+                <fullName>Pan Based SOA</fullName>
+                <default>false</default>
+                <label>Pan Based SOA</label>
+            </value>
+            <value>
+                <fullName>Social Media</fullName>
+                <default>false</default>
+                <label>Social Media</label>
+            </value>
+            <value>
+                <fullName>STP Cancellation</fullName>
+                <default>false</default>
+                <label>STP Cancellation</label>
+            </value>
+            <value>
+                <fullName>STP registration</fullName>
+                <default>false</default>
+                <label>STP registration</label>
+            </value>
+            <value>
+                <fullName>Switch transaction</fullName>
+                <default>false</default>
+                <label>Switch transaction</label>
+            </value>
+            <value>
+                <fullName>SWP General Queries</fullName>
+                <default>false</default>
+                <label>SWP General Queries</label>
+            </value>
+            <value>
+                <fullName>SWP Cancellation</fullName>
+                <default>false</default>
+                <label>SWP Cancellation</label>
+            </value>
+            <value>
+                <fullName>TDS certificate request</fullName>
+                <default>false</default>
+                <label>TDS certificate request</label>
+            </value>
+            <value>
+                <fullName>TDS deducted in excess</fullName>
+                <default>false</default>
+                <label>TDS deducted in excess</label>
+            </value>
+            <value>
+                <fullName>Deletion of names of deceased unit holder in case of death of 2nd or 3rd Holder</fullName>
+                <default>false</default>
+                <label>Deletion of names of deceased unit holder in case of death of 2nd or 3rd Holder</label>
+            </value>
+            <value>
+                <fullName>Transmission of Units to Surviving Unit Holder</fullName>
+                <default>false</default>
+                <label>Transmission of Units to Surviving Unit Holder</label>
+            </value>
+            <value>
+                <fullName>Transmission of Units to the Registered Nominee</fullName>
+                <default>false</default>
+                <label>Transmission of Units to the Registered Nominee</label>
+            </value>
+            <value>
+                <fullName>Transmission of Units where there is No Nominee/Joint Holder</fullName>
+                <default>false</default>
+                <label>Transmission of Units where there is No Nominee/Joint Holder</label>
+            </value>
+            <value>
+                <fullName>Transmission: HUF</fullName>
+                <default>false</default>
+                <label>Transmission: HUF</label>
+            </value>
+            <value>
+                <fullName>Dividend not received (Lying in unclaimed)</fullName>
+                <default>false</default>
+                <label>Dividend not received (Lying in unclaimed)</label>
+            </value>
+            <value>
+                <fullName>Redemption Not Received</fullName>
+                <default>false</default>
+                <label>Redemption Not Received</label>
+            </value>
+            <value>
+                <fullName>Test Description</fullName>
+                <default>false</default>
+                <label>Test Description</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

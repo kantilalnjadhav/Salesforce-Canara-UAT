@@ -1,0 +1,50 @@
+<template>
+    <div class="monitor-Screen">
+        <lightning-card title="Call Center Monitor" icon-name="standard:service_appointment">
+            <lightning-button label="Refresh" icon-name="utility:refresh" onclick={handleRefresh} class="refresh-button"
+                slot="actions"></lightning-button>
+
+            <div class="status-container">
+                <div class="status-card total-card">
+                    <div class="status-label">Total Agents</div>
+                    <div class="status-count">{totalCount}</div>
+                </div>
+                <div class="status-card idle-card">
+                    <div class="status-label">IDLE</div>
+                    <div class="status-count">{totalIdle}</div>
+                </div>
+                <div class="status-card incall-card">
+                    <div class="status-label">INCALL</div>
+                    <div class="status-count">{totalInCall}</div>
+                </div>
+                <div class="status-card break-card">
+                    <div class="status-label">Break</div>
+                    <div class="status-count">{totalBreak}</div>
+                </div>
+                <div class="status-card wrapup-card">
+                    <div class="status-label">Wrap-Up</div>
+                    <div class="status-count">{totalWrapUp}</div>
+                </div>
+            </div>
+
+            <template if:true={data}>
+                <div class="table-section">
+                    <div class="table-header agent-header">Agent Calls</div>
+                    <lightning-datatable key-field="id" data={data} hide-checkbox-column="true" columns={columns}
+                        class="custom-datatable agent-table">
+                    </lightning-datatable>
+                </div>
+            </template>
+
+            <template if:true={trunkData}>
+                <div class="table-section">
+                    <div class="table-header trunk-header">Trunk Calls</div>
+                    <lightning-datatable key-field="trunkCli" data={trunkData} columns={trunkColumns}
+                        hide-checkbox-column="true" class="custom-datatable trunk-table">
+                    </lightning-datatable>
+                </div>
+            </template>
+
+        </lightning-card>
+    </div>
+</template>

@@ -1,0 +1,16 @@
+.THIS .card {
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.THIS .button-card {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.THIS .video-container {
+    margin-bottom: 15px;
+}

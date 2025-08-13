@@ -1,0 +1,53 @@
+<template>
+     <template if:true={isLoading}>
+		<lightning-spinner variant="brand" alternative-text="Loading"> </lightning-spinner>
+	</template>
+  <lightning-card title="Call Center Agent Status">
+    <div class="slds-p-around_medium">
+      <lightning-layout horizontal-align="spread" multiple-rows="false">
+        <lightning-layout-item padding="around-small" size="3">
+          <lightning-input label="Agent ID" value={agentId} onchange={handleAgentIdChange}></lightning-input>
+        </lightning-layout-item>
+        
+        <!-- Status Code Picklist with default value of 11 -->
+        <lightning-layout-item padding="around-small" size="3">
+          <lightning-combobox
+            label="Status Code"
+            value={statusCode}
+            options={statusCodeOptions}
+            onchange={handleStatusCodeChange}
+          ></lightning-combobox>
+        </lightning-layout-item>
+        
+        <!-- Service ID Picklist with default value of 26 -->
+        <lightning-layout-item padding="around-small" size="3">
+          <lightning-combobox
+            label="Service ID"
+            value={serviceId}
+            options={serviceIdOptions}
+            onchange={handleServiceIdChange}
+          ></lightning-combobox>
+        </lightning-layout-item>
+        
+        <lightning-layout-item padding="around-small" size="3" class="slds-align-bottom">
+          <lightning-button label="Fetch" variant="brand" onclick={fetchData}></lightning-button>
+        </lightning-layout-item>
+      </lightning-layout>
+    </div>
+
+    <!-- Table display -->
+    <template if:true={showTable}>
+      <lightning-datatable key-field="AgentName" data={tableData} columns={columns}></lightning-datatable>
+    </template>
+
+    <!-- JSON fallback -->
+    <template if:true={showJson}>
+      <pre>{formattedJson}</pre>
+    </template>
+
+    <!-- Error -->
+    <template if:true={error}>
+      <div class="slds-text-color_error slds-p-top_small">{error}</div>
+    </template>
+  </lightning-card>
+</template>

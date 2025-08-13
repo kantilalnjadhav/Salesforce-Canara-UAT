@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Only_Specialist_can_edit</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED(Specialists_Comment__c),  
+    NOT(ISBLANK(Internal_Specialist__c)), 
+    $User.Id &lt;&gt; Internal_Specialist__c
+)</errorConditionFormula>
+    <errorDisplayField>Specialists_Comment__c</errorDisplayField>
+    <errorMessage>Only the assigned Internal Specialist can edit the Specialist Comment when the status is Open</errorMessage>
+</ValidationRule>

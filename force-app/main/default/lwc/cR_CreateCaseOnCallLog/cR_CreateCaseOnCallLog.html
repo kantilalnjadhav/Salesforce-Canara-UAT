@@ -1,0 +1,13 @@
+<template>
+  
+    <lightning-quick-action-panel header="New Case">
+        <div class="slds-p-around_medium">
+            <p>Do you want to create <b>Case</b>?</p>
+        </div>
+        <div slot="footer">
+            <lightning-button variant="neutral" label="No" onclick={handleCancel}></lightning-button>
+            <lightning-button variant="brand" label="Yes" onclick={handleCreateCase} class="slds-m-left_small"></lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+
+</template>

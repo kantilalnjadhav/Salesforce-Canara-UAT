@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Contact__c</columns>
+    <columns>Type__c</columns>
+    <columns>Call_Type__c</columns>
+    <columns>Caller_Type__c</columns>
+    <columns>CLI__c</columns>
+    <columns>CallStartTime__c</columns>
+    <columns>CallEndTime__c</columns>
+    <columns>Total_Call_Duration__c</columns>
+    <columns>Call_Answered__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CREATED_DATE</field>
+        <operation>equals</operation>
+        <value>TODAY</value>
+    </filters>
+    <label>All</label>
+</ListView>

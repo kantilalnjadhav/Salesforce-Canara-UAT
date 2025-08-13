@@ -1,0 +1,26 @@
+<template>
+    <div class="slds-m-around_medium">
+        <lightning-card title="SIP Details" icon-name="standard:investment_account">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            </template>
+            
+            <template if:false={isLoading}>
+                <template if:true={sipDetails.length}>
+                    <div style="overflow-x: auto; overflow-y: auto; max-height: 400px; max-width: 100%;">
+                    <lightning-datatable
+                        key-field="Register IHNO"
+                        data={sipDetails}
+                        columns={columns}
+                        hide-checkbox-column="true"
+                    >
+                    </lightning-datatable>
+                    </div>
+                </template>
+                <template if:false={sipDetails.length}>
+                    <p>No SIP details available.</p>
+                </template>
+            </template>
+        </lightning-card>
+    </div>
+</template>

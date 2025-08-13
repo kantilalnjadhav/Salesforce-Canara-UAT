@@ -1,0 +1,76 @@
+.custom-container{
+	color : black;
+}
+.wrap-up-container {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.content-wrapper {
+    width: 100%;
+    max-width: 300px;
+    padding: 1rem;
+	margin-top: 8rem;
+}
+
+.header-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    white-space: nowrap; /* Keeps text in single line */
+}
+
+.timer-icon {
+    --sds-c-icon-color-background: #4CAF50; /* Green color for icon */
+}
+
+.title {
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: #2d2d2d;
+    line-height: normal;
+}
+
+.timer-section {
+    padding: 1rem 0;
+}
+
+.time-label {
+    font-size: 0.875rem;
+    color: #706e6b;
+    margin-bottom: 1rem;
+}
+
+.time-display {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #2d2d2d;
+}
+.button-section {
+    margin-top: 2rem;
+}
+.breach-warning {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-top: 1rem;
+}
+.timer-normal {
+    color: #000000; 
+    font-size: 2rem;
+    font-weight: 600;
+    
+}
+.timer-breach {
+    color: #ff0000; 
+     font-size: 2rem;
+    font-weight: 600;
+}
+.brek-time{
+    font-size: 1.1rem;
+}

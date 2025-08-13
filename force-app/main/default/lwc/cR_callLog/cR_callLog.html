@@ -1,0 +1,74 @@
+<template>
+    <lightning-card >
+       <!-- <lightning-button label="Refresh" icon-name="utility:refresh" onclick={handleRefresh} class="refresh-button"
+            slot="actions"></lightning-button>-->
+        <template if:true={callLogs}>
+            <div class="slds-m-around_medium">
+                <template for:each={callLogs} for:item="log">
+                    <div key={log.Id}
+                        class="slds-box slds-m-bottom_small slds-grid slds-grid_vertical-align-center slds-p-around_small slds-border_bottom">
+                        <!-- Phone and User Section -->
+                        <div class="slds-col slds-size_1-of-2">
+                            <template if:true={log.hasUserName}>
+                                <div style="display: inline-flex; align-items: center;">
+                                    <div class="custom-avatar slds-m-left_small">{log.userInitial }</div>
+                                    <p class="slds-text-body_regular" style="margin-left: 8px; white-space: nowrap;">
+                                        {log.userName}</p>
+                                </div>
+                            </template>
+
+                            <template if:false={log.hasUserName}>
+                                <!-- <lightning-avatar icon-name="standard:user" size="small" variant="circle" class="slds-m-left_small"></lightning-avatar> -->
+                                <lightning-icon icon-name="standard:user" size="small"
+                                    alternative-text="Default Avatar"></lightning-icon>
+                                <span class="slds-text-body_regular slds-m-left_x-small">{log.fromPhoneNumber}</span>
+                                </p>
+                            </template>
+                            
+                            <p class="slds-text-heading_small slds-m-bottom_xx-small">
+                                <strong>{log.FromPhoneNumber__c}</strong>
+                            </p>
+                            <div style="display: inline-flex; align-items: center;">
+                                <!-- <lightning-icon icon-name={log.iconName} size="x-small" alternative-text="Call Icon">
+                                </lightning-icon> -->
+                                <span class="slds-text-body_regular" style="margin-left: 8px; white-space: nowrap;">{log.formattedCallStartTime}</span>
+                            </div>
+
+                            <!--<lightning-icon icon-name={log.iconName} size="x-small" alternative-text="Call Icon"></lightning-icon>
+                            <p class="slds-text-body_regular">{log.CallStartTime}</p> -->
+                        </div>
+
+                        <!--<template if:true={log.iconColourIsRed}>
+                            <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                                <lightning-icon icon-name={log.iconName} size="x-small" alternative-text="Call Icon"
+                                    class="slds-icon-text-default">
+                                </lightning-icon>
+                            </div>
+                        </template>
+                        <template if:false={log.iconColourIsRed}>
+                            <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                                <lightning-icon icon-name={log.iconName} size="x-small" alternative-text="Call Icon">
+                                </lightning-icon>
+                            </div>
+
+                        </template>-->
+                        <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                            <lightning-icon icon-name={log.iconName} size="x-small"
+                                alternative-text="Call Icon" class={log.iconClass}>
+                            </lightning-icon>
+                        </div>
+
+                        
+
+                    </div>
+                </template>
+            </div>
+        </template>
+        <template if:true={error}>
+            <p class="slds-text-color_error">Error: {error.body.message}</p>
+        </template>
+        <template if:false={callLogs}>
+            <p class="slds-p-around_medium">No call logs available.</p>
+        </template>
+    </lightning-card>
+</template>

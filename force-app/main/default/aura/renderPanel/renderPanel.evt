@@ -1,0 +1,4 @@
+<aura:event type="COMPONENT" description="Event fired to trigger panel rendering/transitioning.">
+    <aura:attribute name="type" type="String" required="true" description="" />
+    <aura:attribute name="attributes" type="Object" description="A map of attributes to send to the component." />
+</aura:event>

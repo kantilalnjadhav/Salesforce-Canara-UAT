@@ -1,0 +1,12 @@
+.custom-table{
+	border: 1px solid rgba(128, 128, 128, 0.315);
+	border-radius: 20px;
+}
+.custom-table-b{
+	border-radius: 20px;
+}
+
+.search-input {
+    max-width: 300px;
+    margin-bottom: 10px;
+}

@@ -1,0 +1,105 @@
+<template>
+  <div class="container">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading"></lightning-spinner>
+        </template>
+        <div class="layout-container">
+            <div class="button-container">
+                <!-- <button class="custom-button" onclick={handleprospectcase}>
+                    <lightning-icon icon-name="action:new_child_case" size="x-small" class="icon-position"></lightning-icon>
+                    <span>New Prospect Case</span>
+                </button> -->
+
+                <button class="custom-button" onclick={casehandleButtonClick}>
+                    <lightning-icon icon-name="standard:case" size="medium" class="icon-position"></lightning-icon>
+                    <span>New Case</span>
+                </button>
+                <template if:true={isModalOpenRecordtype}>
+                        <c-create-case
+                            account-id={AccrecordId}
+                            contact-id={ConId}
+                            folio-number={selectedFolio}
+                            email={email}
+                            onclose={closeRecordTypeModal}>
+                        </c-create-case>
+                    </template>
+                <c-c-r_-quick-kill acc-id={AccrecordId} con-id={ConId} folionum={selectedFolio} email={email}></c-c-r_-quick-kill>
+            </div>
+        </div>
+
+        <div class="top-section">
+            <div class="investor-details">
+                <c-c-r_-search-component
+                    onschemedatachange={handleSchemeDataChange}
+                    onselectedfoliomap={handleSelectedFolioResponse}
+                    ondummyfolio={handledummyfolio}
+                    onloading={handleloading}
+                    ondistributorsearch={handleDistributorSearch}
+                    oninvestorsearch ={handleinvestorSearch}>
+                </c-c-r_-search-component>
+            </div>
+            <div class="case-details">
+                <c-c-r_-case_-history
+                    record-id=""
+                    folio-number={selectedFolio}>
+                </c-c-r_-case_-history>
+
+                <template if:true={ConId}>
+                    <div  class="slds-m-top_small">
+                        <!-- <div class="layout-container" >
+                            <lightning-button-icon icon-name="utility:close"  variant="bare" alternative-text="Close" onclick={handleInvestorClose}></lightning-button-icon>
+                        </div> -->
+                        <template if:true={isInvestor}>
+                            <lightning-card title="Investor Details" icon-name="standard:contact">
+                                <lightning-record-view-form record-id={ConId} object-api-name="Contact" class="record-view">
+                                    <div class="slds-grid slds-wrap slds-gutters slds-m-around_medium">
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <lightning-output-field field-name="Name"></lightning-output-field>
+                                            <lightning-output-field field-name="CR_PAN__c"></lightning-output-field>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <lightning-output-field field-name="Phone"></lightning-output-field>
+                                            <lightning-output-field field-name="Email"></lightning-output-field>
+                                        </div>
+                                    </div>
+                                </lightning-record-view-form>
+                            </lightning-card>
+                        </template>
+
+                        <!-- Distributor Details Block -->
+                        <template if:true={isDistributor}>
+                            <lightning-card title="Distributor Details" icon-name="standard:contact">
+                                <lightning-record-view-form record-id={ConId} object-api-name="Contact" class="record-view">
+                                    <div class="slds-grid slds-wrap slds-gutters slds-m-around_medium">
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <lightning-output-field field-name="Name"></lightning-output-field>
+                                            <lightning-output-field field-name="CR_ARN_Number__c"></lightning-output-field>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <lightning-output-field field-name="Phone"></lightning-output-field>
+                                            <lightning-output-field field-name="Email"></lightning-output-field>
+                                        </div>
+                                    </div>
+                                </lightning-record-view-form>
+                            </lightning-card>
+                        </template>
+
+                    </div>
+                </template>
+            </div>
+        </div>
+        <div class="bottom-section">
+            <c-c-r_-kbolt-tabs 
+                selected-folio={selectedFolio} 
+                scheme-data={schemeData}
+                onactivetabchange={handleActiveTabChange}
+                oninvestordetailsready={handleInvestorDetails}
+                ondistributordetailsready={handleDistributirDetails}>   
+            </c-c-r_-kbolt-tabs>
+           
+        </div>
+   </div> 
+   <template lwc:if={isprospectcase}>
+    <c-c-r_-prospect-case-record onclosemodal={closeprospectcase} ></c-c-r_-prospect-case-record>
+   </template>
+</template>

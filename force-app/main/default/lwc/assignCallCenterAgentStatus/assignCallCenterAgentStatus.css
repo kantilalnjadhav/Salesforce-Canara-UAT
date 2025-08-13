@@ -1,0 +1,14 @@
+.custom-container{
+	color : black;
+}
+
+.msg{
+		color: #f5071f; 
+        font-size: 1.2em;
+    font-weight: bold;
+    margin-right: 4px;
+}
+.msg-text {
+    color: #222; /* or black */
+    font-size: 1em;
+}

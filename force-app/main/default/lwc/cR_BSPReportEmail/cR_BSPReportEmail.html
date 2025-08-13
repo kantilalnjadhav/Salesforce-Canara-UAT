@@ -1,0 +1,50 @@
+<template>
+    <template if:true={isLoading}>
+		<lightning-spinner variant="brand" alternative-text="Loading"> </lightning-spinner>
+	</template>
+    <lightning-card >
+        <div class="slds-p-around_medium">
+            
+            <!-- To Address Field -->
+            <lightning-input class="slds-m-bottom_medium" type="text" name="toAddress"
+                label="To (Comma-separated emails)" value={toAddress}
+                onchange={handleChange} required message-when-value-missing="Email is required">
+            </lightning-input>
+
+            <!-- Subject Field -->
+            <lightning-input class="slds-m-bottom_medium" type="text" name="subject"
+                label="Subject" value={subject} onchange={handleChange} 
+                required message-when-value-missing="Subject is required">
+            </lightning-input>
+
+            <!-- Dropdown Selection -->
+            <lightning-combobox class="slds-m-bottom_medium" name="selectedOption" label="Select a branch"
+                options={picklistOptions} onchange={handleSelectOption} placeholder="Choose an option">
+            </lightning-combobox>
+
+            <!-- Selected Options Display -->
+            <template if:true={selectedValues.length}>
+                <div class="selected-values">
+                    <template for:each={selectedValues} for:item="item">
+                        <div key={item.value} class="selected-item">
+                            <span class="selected-text">{item.label}</span>
+                            <lightning-button-icon icon-name="utility:close" alternative-text="Remove"
+                                variant="bare" size="small" class="remove-btn"
+                                onclick={handleRemove} data-value={item.value}>
+                            </lightning-button-icon>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- Body Field -->
+            <lightning-input-rich-text class="slds-m-vertical_medium" name="body" label="Body"
+                value={body} onchange={handleChange} required message-when-value-missing="Body is required">
+            </lightning-input-rich-text>
+
+            <!-- Send Email Button -->
+            <lightning-button label="Send Email" variant="brand" onclick={handleSend} class="slds-m-vertical_medium">
+            </lightning-button>
+        </div>
+    </lightning-card>
+</template>

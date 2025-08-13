@@ -1,0 +1,145 @@
+/* Main container and search styles */
+.slds-m-around_medium {
+    background-color: white;
+}
+
+.search-container {
+    max-width: 400px;
+}
+
+.search-btn {
+    /*margin-bottom: 1px;*/
+    margin-top: 1px;
+}
+
+/* Table title styles */
+.table-title {
+    color: rgb(22, 50, 92);
+    font-size: 1rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+
+/* Common table styles */
+.custom-table, .declaration-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 1rem;
+    text-align: left;
+}
+
+.custom-table th,
+.custom-table td,
+.declaration-table th,
+.declaration-table td {
+    border: 2px solid #aaa;
+    padding: 8px;
+}
+
+/* Custom table specific styles */
+.custom-table th:first-child,
+.custom-table td:first-child {
+    width: 40%;
+}
+
+.custom-table th:last-child,
+.custom-table td:last-child {
+    width: 60%;
+}
+
+/* Declaration table specific styles */
+.declaration-table {
+    table-layout: fixed;
+}
+
+.declaration-table th,
+.declaration-table td {
+    width: 33.33%;
+    word-wrap: break-word;
+}
+
+/* Common header and row styles */
+.custom-table thead th,
+.declaration-table thead th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+    text-align: left;
+}
+
+/* Common row styles */
+.custom-table tbody tr:nth-child(even),
+.declaration-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.custom-table tbody tr:hover,
+.declaration-table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Grid and card styles */
+.slds-grid {
+    padding: 0.5rem;
+}
+
+:host {
+    --slds-c-card-color-background: transparent;
+    --slds-c-card-shadow: none;
+
+
+--slds-s-navigation-color-background: #019bb66e;
+  --slds-s-navigation-color-background-hover: #ffffff;
+  --slds-s-navigation-color: #000000;
+  --slds-s-navigation-color-active: #000000;
+  --slds-g-color-border-accent-1: #066afe00;
+
+  --slds-s-button-color: #000000;
+  --slds-g-color-accent-container-1: #019bb66e;
+  --slds-g-color-accent-container-2: #019bb620;
+  --slds-g-color-on-accent-1: #000000;
+
+  --slds-c-button-color-background-hover: #019bb66e;
+  --slds-c-button-text-color-hover: #000000;
+  --slds-c-button-color-border-hover: #019bb66e;
+
+  --slds-c-button-line-height: 40px;
+
+}
+.custom-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.title-container {
+    display: flex;
+    align-items: center;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.custom-input {
+    min-width: 255px; 
+}
+
+
+.custom-title {
+    font-size: 21px; 
+    color: black;
+   
+}
+
+.custombutton{
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.reset-button {
+    margin-right: 10px;
+}

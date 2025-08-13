@@ -1,0 +1,66 @@
+<template>
+    <lightning-card title="Branch Checklist" class="slds-p-top_medium">
+       
+        <template if:true={showButton}>
+        <div slot="actions">
+        <lightning-button label="Unblock" title="Unblock" onclick = {handleUnblock}></lightning-button>
+    </div>
+    </template>
+        
+        <template if:true={questions}>
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                <thead>
+                    <tr>
+                        <th scope="col" style="width: 50%;">Question</th>
+                        <th scope="col" style="width: 20%;">Options</th>
+                        <th scope="col" style="width: 30%;">Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={questions} for:item="question">
+                        <tr key={question.questionId}>
+                            <td>
+                                <div class="question-cell" title={question.question}>
+                                    {question.question}
+                                </div>
+                            </td>
+                            <td>
+                                <lightning-combobox
+                                    placeholder="Select an option"
+                                    value={question.selectedOption}
+                                    options={question.optionst}
+                                    onchange={handleOptionChange}
+                                    data-id={question.questionId}
+                                    disabled={isDisabled}>
+                                </lightning-combobox>
+                            </td>
+                                <td>
+                                   
+                                <template if:true={question.showRemarks}>
+                                    <lightning-textarea
+                                        type="text"
+                                        value={question.remarks}
+                                        onchange={handleRemarksChange}
+                                        data-id={question.questionId}
+                                        class="remarks-textarea"
+                                        max-length="200"
+                                        rows="3"
+                                        disabled={isDisabled}>
+                                      </lightning-textarea>
+                                </template>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </template>
+        <template if:true={error}>
+            <p class="slds-text-color_error">Error: {error}</p>
+        </template>
+        <div class="slds-text-align_center">
+            <template if:true={agentUser}>
+        <lightning-button variant="brand" label="Submit" onclick={handleSave}></lightning-button>
+         </template>
+        </div>
+    </lightning-card>
+</template>

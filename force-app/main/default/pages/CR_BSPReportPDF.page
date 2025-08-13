@@ -1,0 +1,79 @@
+<apex:page renderAs="pdf" controller="CR_BSPReportPDFController" showHeader="false" sidebar="false" standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false">
+
+    <head>
+        <style type="text/css" media="print">
+            @page {
+                size: A4;
+                margin: 20px;
+            }
+            body {
+                position: relative;
+            }
+            .logo {
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 150px; /* Adjust width */
+                height: auto; /* Maintain aspect ratio */
+            }
+            h2 {
+                text-align: left;
+                margin-top: 50px; /* Ensure text isn't blocked by the logo */
+            margin-top: 50px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                page-break-inside: auto;
+            }
+            th, td {
+                border: 1px solid black;
+                padding: 8px;
+                text-align: left;
+            }
+            th {
+                background-color: #f2f2f2;
+                font-weight: bold;
+            }
+            tr {
+                page-break-inside: avoid;
+            }
+            thead {
+                display: table-header-group;
+            }
+            tbody {
+                display: table-row-group;
+            }
+        </style>
+    </head>
+
+    <body>
+        <!-- LOGO at Top-Right -->
+        <apex:image url="{!$Resource.CompanyLogo}" styleClass="logo"/>
+
+        <apex:pageBlock >
+            <h2>
+				BSP Report for {!branchName} - {!branchReportRecord.CR_Month__c} {!branchReportRecord.CR_Year__c}
+            </h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Questions</th>
+                        <th>Answers</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <apex:repeat value="{!checklistData}" var="item">
+                        <tr>
+                            <td><apex:outputText value="{!item.Question}" /></td>
+                            <td><apex:outputText value="{!item.Answer}" /></td>
+                             <td><apex:outputText value="{!item.Remarks}" /></td>
+                        </tr>
+                    </apex:repeat>
+                </tbody>
+            </table>
+        </apex:pageBlock>
+    </body>
+
+</apex:page>

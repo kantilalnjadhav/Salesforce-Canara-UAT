@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>West_Zonal_Head</fullName>
+    <columns>NAME</columns>
+    <columns>CR_Person__c</columns>
+    <columns>CR_Status__c</columns>
+    <columns>CR_Manager__c</columns>
+    <columns>CR_Valid_From_Date__c</columns>
+    <columns>CR_Valid_to_Date__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CR_Manager__c</field>
+        <operation>contains</operation>
+        <value>Samel</value>
+    </filters>
+    <label>West Zonal Head</label>
+    <sharedTo>
+        <role>West_Zonal_Head</role>
+    </sharedTo>
+</ListView>

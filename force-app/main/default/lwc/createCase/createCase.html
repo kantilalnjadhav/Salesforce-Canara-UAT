@@ -1,0 +1,113 @@
+<template>
+    <!-- Record Type Selection Modal -->
+    <template if:true={isModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Select Case Record Type</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-radio-group
+                        name="recordType"
+                        label="Select Record Type"
+                        options={recordTypeOptions}
+                        value={selectedRecordTypeId}
+                        onchange={handleRecordTypeChange}
+                        variant="label-inline"
+                        class="slds-p-around_x-small"
+                        required>
+                    </lightning-radio-group>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" variant="neutral" onclick={closeModal}></lightning-button>
+                    <lightning-button label="Next" style="margin-left:10px;" variant="brand" onclick={handleNext} disabled={isNextDisabled}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Case Creation Form Modal -->
+    <template if:true={isFormModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Create Case : {recordTypeName}</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium modalBodySpinner">
+                    <template if:true={isSpinnerVisible}>
+                        <lightning-spinner alternative-text="Loading" size="medium" variant="brand"></lightning-spinner>
+                    </template>
+                    <lightning-record-edit-form
+                        object-api-name="Case"
+                        record-type-id={selectedRecordTypeId}
+                        onsubmit={handleSubmit}
+                        onsuccess={handleSuccess}
+                        onerror={handleError}
+                        layout-type="Compact"
+                        data-id="caseForm">
+                        
+                        <!-- Two Column Structure -->
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <template if:true={isBranchRecordType}>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-input-field field-name="Branch__c" value={userBranchId} disabled></lightning-input-field>
+                                </div>
+                            </template>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="Status" required value="Assigned" data-id="status" onchange={handleInputChange}></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="Origin" required data-id="origin" onchange={handleInputChange}></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="Priority" required data-id="priority" onchange={handleInputChange}></lightning-input-field>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="CR_Type_of_Callers__c" required data-id="callerType" onchange={handleInputChange}></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="Type" required data-id="caseType" onchange={handleInputChange}></lightning-input-field>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="CR_Issue_Type__c" required data-id="issueType" onchange={handleInputChange}></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="CR_Description__c" required></lightning-input-field>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="CR_Source_of_Complaint__c" required></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="CR_SEBI_Categorization__c" required></lightning-input-field>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="CR_Folio_Number__c" value={folioNumber} required></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="ContactId" value={contactId} required></lightning-input-field>
+                            </div>
+                        </div>
+
+                        <!-- Single Column Structure -->
+                        <div class="slds-p-top_large">
+                            <lightning-input-field field-name="Subject"></lightning-input-field>
+                            <lightning-input-field field-name="CR_Detailed_Description__c"></lightning-input-field>
+                            <lightning-input-field field-name="SuppliedEmail" value={email} class="slds-is-collapsed"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-float_right">
+                            <lightning-button label="Cancel" variant="neutral" onclick={closeFormModal}></lightning-button>
+                            <lightning-button label="Create" style="margin-left:10px;" variant="brand" type="submit"></lightning-button>
+                        </div>
+                    </lightning-record-edit-form>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

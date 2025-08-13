@@ -1,0 +1,68 @@
+<template>
+    <div>
+        <div class="top-section">
+            <div class="left-details">
+                <template if:true={isLoading}>
+                    <lightning-spinner alternative-text="Loading"></lightning-spinner>
+                </template>
+                    <c-c-r_-search-component
+                    onschemedatachange={handleSchemeDataChange}
+                    onselectedfoliomap={handleSelectedFolioRes}
+                   ondummyfolio={handledummyfolio}
+                    onloading={handleloading}
+                    ondistributorsearch={handleDistributorSearch}
+                    oninvestorsearch ={handleinvestorSearch}>
+                    </c-c-r_-search-component>
+                <!--<template if:true={AccrecordId}>
+                    <div class="slds-m-top_small">
+                        <lightning-card title="Investor" icon-name="standard:account">
+                                <lightning-record-view-form record-id={AccrecordId} object-api-name="Account" class="record-view">
+                                    <div class="slds-grid slds-wrap slds-gutters slds-m-around_medium">
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <lightning-output-field field-name="Name"></lightning-output-field>
+                                            <lightning-output-field field-name="Phone"></lightning-output-field>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <lightning-output-field field-name="PAN__c"></lightning-output-field>
+                                            <lightning-output-field field-name="Industry"></lightning-output-field>
+                                        </div>
+                                    </div>
+                                </lightning-record-view-form>
+                                <div class="slds-grid slds-grid_align-center slds-m-top_medium">
+                                    <lightning-button label="Add Investor to Case" stretch=true variant="brand" onclick={handleAddInvestor}></lightning-button>
+                                </div>
+                        </lightning-card>
+                    </div>
+                </template>-->
+            </div>
+            <!--<div class="right-details">
+                <lightning-card title="Case Details" icon-name="standard:case">
+                    <div class="slds-m-around_medium">
+                        <lightning-record-form
+                            record-id={recordId}
+                            object-api-name="Case"
+                            mode={formMode}
+                            columns="2"
+                            fields={fields}>
+                        </lightning-record-form>
+                        <lightning-record-edit-form
+                            object-api-name="Case"
+                            onsuccess={handleSuccess}
+                            record-id={recordId}>
+                            <lightning-input-field field-name="AccountId" onchange={handleAccountChange}></lightning-input-field>
+                            </lightning-record-edit-form>
+                    </div>        
+                </lightning-card>         
+            </div>-->
+        </div>
+    </div>
+    <div class="bottom-section">
+        <c-c-r_-kbolt-tabs 
+                selected-folio={selectedFolio} 
+                scheme-data={schemeData}
+                onactivetabchange={handleActiveTabChange}
+                 oninvestordetailsready={handleInvestorDetails}
+                ondistributordetailsready={handleDistributirDetails}>
+        </c-c-r_-kbolt-tabs>
+    </div>
+</template>

@@ -1,0 +1,82 @@
+<template>
+    <lightning-card>
+        <div class="slds-p-left_small slds-p-right_medium slds-p-bottom_small slds-grid slds-grid_align-spread slds-align-center">
+            <!-- Left side: Icon + Label -->
+            <div class="slds-grid slds-grid_vertical-align-center slds-align-center">
+                <lightning-icon icon-name="standard:case" size="small" class="slds-m-right_small"></lightning-icon>
+                <span style="color: #03234d; font-size: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                    Folio Related Cases
+                </span>
+            </div>
+            <lightning-button-icon
+                icon-name="utility:refresh"
+                alternative-text="Refresh"
+                title="Refresh List"
+                onclick={handleManualRefresh}>
+            </lightning-button-icon>
+        </div>
+        <template if:true={isLoading}>
+            <div class="slds-is-relative slds-m-around_medium">
+                <lightning-spinner
+                    alternative-text="Loading"
+                    size="medium"
+                    variant="brand">
+                </lightning-spinner>
+            </div>
+        </template>
+        <template if:false={isCaseRecordPage}>
+            <div class="slds-grid slds-p-horizontal_medium slds-justify_between slds-m-top_small">
+                <div class="slds-col slds-size_2-of-3">
+                    <template if:false={isCaseRecordPage}>
+                        <lightning-input 
+                            type="search"
+                            placeholder="Search Folio Number (min 3 characters)"
+                            onchange={handleSearchChange}
+                            variant="label-hidden"
+                            class="search-input">
+                        </lightning-input>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <!-- Case List Table -->
+        <template if:true={cases.length}>
+            <div class="slds-m-around_medium">
+                <lightning-datatable 
+                    key-field="Id"
+                    data={visibleCases}
+                    columns={columns}
+                    hide-checkbox-column
+                     onrowaction={handleRowAction}>
+                    class="slds-m-top_medium">
+                </lightning-datatable>
+            </div>
+
+            <!-- View All / Show Less Button -->
+            <template if:true={showViewAll}>
+                <div class="slds-m-around_x-small slds-text-align_center">
+                    <lightning-button 
+                        label={viewAllLabel} 
+                        variant="brand-outline"
+                        onclick={handleViewAll}>
+                    </lightning-button>
+                </div>
+            </template>
+        </template>
+
+        <!-- No Results Message -->
+        <template if:true={isLoading}>
+            <p class="slds-text-align_center slds-text-color_weak slds-m-top_medium">
+                No cases found matching the search criteria.
+            </p>
+        </template>
+
+        <template if:false={cases.length}>
+            <p class="slds-text-align_center slds-text-color_weak slds-m-top_medium">
+               Kindly provide a valid folio to display the cases. 
+            </p>
+        </template>
+
+    </lightning-card>
+</template>

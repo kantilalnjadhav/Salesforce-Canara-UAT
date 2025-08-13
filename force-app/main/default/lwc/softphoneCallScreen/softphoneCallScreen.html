@@ -1,0 +1,62 @@
+<template>
+
+    <div class="outgoing-call-screen">
+        <!-- <div class="top-right-button">
+            <button class="action-button case-button" onclick={openNewCase} title="Click to create new case">
+                <lightning-icon icon-name="utility:add" alternative-text="New Case" size="small" class="add-icon" variant="inverse"></lightning-icon>
+            </button>
+        </div> -->
+        <div class="top-section">
+            <div class="caller-icon">
+                <lightning-icon icon-name="utility:user" alternative-text="Caller Icon" size="large"></lightning-icon>
+            </div>
+            <div class="call-info">
+                <h2>{callStatus}</h2>
+                <div class="timer" if:true={isCallActive}>
+                    <p>{formattedTime}</p>
+                </div>
+                <p>{outgoingCallerName}</p>
+                <p>{outgoingCallNumber}</p>
+            </div>
+        </div>
+
+        <div class="bottom-section">
+            <button class="action-button red-button" onclick={declineCall}>
+                <lightning-icon icon-name="utility:end_call" alternative-text="Decline" size="small" class="call-icon" variant="inverse"></lightning-icon>
+            </button>
+           <!-- <button class="action-button mute-button" onclick={toggleMute}>
+                <lightning-icon icon-name={muteIcon} alternative-text="Mute/Unmute" size="small" class="call-icon" variant="inverse"></lightning-icon>
+            </button>-->
+            
+           <!-- <button 
+    class="action-button mute-button" 
+    onclick={toggleMute} 
+    data-muted={isMuted}
+    title="Mute/Unmute">
+    <lightning-icon 
+        icon-name={muteIcon} 
+        alternative-text="Mute/Unmute" 
+        size="small" 
+        class="call-icon" 
+        variant="inverse">
+    </lightning-icon>
+</button>-->
+          <!--  <button class="action-button mute-button" onclick={toggleHold}>
+                <lightning-icon icon-name={holdIcon} alternative-text="Hold/Unhold" size="small" class="call-icon" variant="inverse"></lightning-icon>
+            </button>-->
+            <template if:false={isCallAccepted}>
+               <button class="action-button mute-button disabled-button" onclick={toggleHold}>
+    <lightning-icon icon-name="utility:pause" alternative-text="Hold/Unhold" size="small" class={holdIconClass} variant="inverse">
+    </lightning-icon>
+</button>
+            </template>
+             <template if:true={isCallAccepted}>
+               <button class="action-button mute-button" onclick={toggleHold}>
+    <lightning-icon icon-name="utility:pause" alternative-text="Hold/Unhold" size="small" class={holdIconClass} variant="inverse">
+    </lightning-icon>
+</button>
+            </template>
+        </div>
+    </div>
+   
+</template>

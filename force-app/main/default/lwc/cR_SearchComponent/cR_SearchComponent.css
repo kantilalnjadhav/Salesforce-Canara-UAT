@@ -1,0 +1,33 @@
+.custom-container{
+	color : black;
+}
+.investor-details {
+  flex: 1.5;
+  padding: 1rem;
+  //overflow-y: auto; /* Enable vertical scrolling if content overflows */
+}
+
+.custombutton{
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+:host{
+  --slds-s-navigation-color-background: #019bb62e;
+  --slds-s-navigation-color-background-hover: #ffffff;
+  --slds-s-navigation-color: #000000;
+  --slds-s-navigation-color-active: #000000;
+  --slds-g-color-border-accent-1: #066afe00;
+
+  --slds-s-button-color: #000000;
+  --slds-g-color-accent-container-1: #019bb62e;
+  --slds-g-color-accent-container-2: #019bb62e;
+  --slds-g-color-on-accent-1: #000000;
+
+  --slds-c-button-color-background-hover: #019bb62e;
+  --slds-c-button-text-color-hover: #000000;
+  --slds-c-button-color-border-hover: #019bb62e;
+
+  --slds-c-button-line-height: 40px;
+}

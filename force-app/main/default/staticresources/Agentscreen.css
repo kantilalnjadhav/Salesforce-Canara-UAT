@@ -1,0 +1,38 @@
+.green-text{
+    color: green !important;
+    font-weight: bold;
+}
+.red-text{
+	color:rgb(210, 20, 20) !important;
+	font-weight: bold;
+}
+.yellow-text{
+	color:rgb(153, 158, 24) !important;
+	font-weight: bold;
+}
+.status-card {
+    background: #f3f2f2;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin: 4px;
+}
+
+.status-label {
+    font-weight: bold;
+    font-size: 14px;
+    color: #666;
+}
+
+.status-count {
+    font-size: 22px;
+    font-weight: bold;
+    color: #16325c;
+}
+
+.idle-card { background-color: #fffbe6; }
+.incall-card { background-color: #e6fff5; }
+.break-card { background-color: #ffe6e6; }
+.wrapup-card { background-color: #e6f0ff; }
+.total-card { background-color: #f0f0f0; }

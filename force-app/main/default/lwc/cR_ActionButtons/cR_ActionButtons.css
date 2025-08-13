@@ -1,0 +1,40 @@
+.button-container {
+    display: flex;
+    gap: 15px; /* Space between buttons */
+}
+
+.custom-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #066afe69;
+    padding: 4px 10px 4px 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+	color: #0250d9;
+}
+
+.custom-button:hover {
+    background-color: #f0f5ff;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.custom-button:active {
+    background-color: #d6e4ff;
+}
+
+.icon-position {
+    margin-right: 10px;
+}
+
+.layout-container {
+    display: flex;
+    justify-content: flex-end;
+    //padding: 10px;
+}
+
+:host {
+    --slds-g-color-border-accent-1: #066afe00;
+}

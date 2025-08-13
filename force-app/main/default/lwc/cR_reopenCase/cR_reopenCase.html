@@ -1,0 +1,36 @@
+<template>
+    <div class="slds-m-around_xx-small modalBodySpinner">
+        <h2 class="slds-text-heading_medium slds-p-around_medium slds-align_absolute-center">Reopen Case Request</h2>
+        <lightning-textarea
+            label="Add your comments"
+            value={comment}
+            onchange={handleCommentChange}
+            class="paddingComment"
+            placeholder="Enter comments to reopen the case"
+            rows="15"
+            variant="label-hidden"
+            required>
+        </lightning-textarea>
+
+        <!-- Spinner to show while loading -->
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="large" variant="brand"></lightning-spinner>
+        </template>
+
+        <div class="slds-float_right slds-m-around_small">
+            <div class="slds-m-bottom_x-small">
+                <lightning-button
+                    label="Cancel"
+                    variant="neutral"
+                    onclick={handleCancel}>
+                </lightning-button>
+                <lightning-button
+                    label="Submit"
+                    variant="brand"
+                    class="slds-m-left_small"
+                    onclick={handleSubmit}>
+                </lightning-button>
+            </div>
+        </div>
+    </div>
+</template>

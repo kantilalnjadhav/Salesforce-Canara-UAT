@@ -1,0 +1,21 @@
+.question-cell {
+    max-width: 600px; 
+    word-break: break-word;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+.slds-has-error .slds-combobox {
+    border: 1px solid red;
+}
+.remarks-textarea{
+    max-height: ;
+}
+/* .same-size-button {
+    min-width: 100px; 
+    text-align: center; 
+}
+
+.button-group {
+    display: flex; 
+    gap: 10px; 
+} */

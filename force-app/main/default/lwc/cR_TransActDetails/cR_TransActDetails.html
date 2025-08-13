@@ -1,0 +1,24 @@
+<template>
+    <template lwc:if={isloader}>
+     <div style="height: 300px;">
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </div>
+    </template>
+  <template lwc:else>
+     <template lwc:if={data.length}>
+        <div style="height: 300px; overflow: auto;">
+            <lightning-datatable
+                key-field="appno"
+                data={data}
+                columns={columns} 
+                wrap-table-header="all"
+                hide-checkbox-column
+                show-row-number-column>
+            </lightning-datatable>
+         </div>
+      </template>
+      <template lwc:else>
+        <p class="slds-align_absolute-center">No Transaction details available for the selected Scheme.</p>
+       </template>
+    </template>
+</template>

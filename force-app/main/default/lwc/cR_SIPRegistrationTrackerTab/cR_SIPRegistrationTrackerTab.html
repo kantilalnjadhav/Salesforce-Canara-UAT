@@ -1,0 +1,26 @@
+<template>
+    <div class="slds-m-around_medium">
+        <lightning-card title="SIP Registration Tracker" icon-name="standard:high_velocity_sales">
+            <template if:true={isLoading}>
+                <lightning-spinner size="medium" alternative-text="Loading..."></lightning-spinner>
+            </template>
+            <template if:true={error}>
+                <div class="slds-text-color_error">{error}</div>
+            </template>
+            <template if:true={data.length}>
+                <div style="overflow-x: auto; overflow-y: auto; max-height: 400px; max-width: 100%;">
+                <lightning-datatable
+                    data={data}
+                    columns={columns}
+                    key-field="fund"
+                    hide-checkbox-column
+                >
+                </lightning-datatable>
+                </div>
+            </template>
+            <template if:false={data.length}>
+                    <p>No SIP Registration Tracker available.</p>
+            </template>
+        </lightning-card>
+    </div>
+</template>

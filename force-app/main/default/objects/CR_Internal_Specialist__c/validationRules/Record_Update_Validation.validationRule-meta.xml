@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Record_Update_Validation</fullName>
+    <active>false</active>
+    <errorConditionFormula>IF(AND($User.Id = Case__r.OwnerId , ISCHANGED( Specialists_Comment__c )), TRUE, IF(AND ( $User.Id=Internal_Specialist__c, ISCHANGED( Agents_Comment__c ) ),TRUE,FALSE))</errorConditionFormula>
+    <errorMessage>Cannot Update Comments</errorMessage>
+</ValidationRule>

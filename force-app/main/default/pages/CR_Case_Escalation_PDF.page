@@ -1,0 +1,27 @@
+<apex:page contentType="application/vnd.ms-excel" controller="CR_CaseEscalationPDFController" cache="true">
+    <table border="1" cellpadding="5" cellspacing="0" width="100%">
+        <thead>
+            <tr>
+                <th colspan="5" style="text-align:center; font-size:16px;">{!reportTitle}</th>
+            </tr>
+            <tr>
+                <th>Case Number</th>
+                <th>Subject</th>
+                <th>Aging (Days)</th>
+                <th>Owner</th>
+                <th>View Case</th>
+            </tr>
+        </thead>
+        <tbody>
+            <apex:repeat value="{!caseList}" var="c">
+                <tr>
+                    <td style="mso-number-format:'\@';">{!c.caseNumber}</td>
+                    <td>{!c.subject}</td>
+                    <td>{!c.aging}</td>
+                    <td>{!c.owner}</td>
+                    <td><a href="{!c.link}">Click Here</a></td>
+                </tr>
+            </apex:repeat>
+        </tbody>
+    </table>
+</apex:page>

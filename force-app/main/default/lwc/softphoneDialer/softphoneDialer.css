@@ -1,0 +1,247 @@
+.dialer-container {
+    width: 280px;
+    padding: 15px;
+    padding-top: 5px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* gap: 10px; */
+}
+
+.dialed-number-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.country-code-picker {
+    width: 70px;
+}
+
+.dialed-number-input {
+    flex: 1;
+    padding: 8px;
+    font-size: 14px;
+    position: relative;
+    bottom: 2px;
+}
+
+.number-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 8px;
+}
+
+.number-button {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background-color: #c8c8c8;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.number-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 112, 210, 0.3);
+}
+
+.call-action {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.call-button {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #28a745;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.call-button:hover {
+    background-color: #218838;
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+.call-button lightning-icon {
+    width: 20px;
+    height: 20px;
+    fill: white;
+}
+
+
+.availability-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* .availability-dropdown {
+    flex: 1;
+    margin-right: 10px;
+} */
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-circle {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    background-color: grey;
+}
+
+.status-text {
+    font-size: 14px;
+    color: black;
+}
+
+.toggle-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toggle-label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 20px;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #28a745;
+}
+
+input:checked + .slider:before {
+    transform: translateX(14px);
+}
+.status-picker-container {
+    margin-bottom: 0.5rem;
+    width: 120px;
+}
+.status-picker {
+    width: 100%;
+}
+lightning-combobox {
+    width: 150px;
+}
+.slds-listbox {
+    width: 200px !important;
+}
+
+.wrap-up-container {
+    background: white;
+    border-radius: 0.25rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    margin: 1rem;
+    text-align: center;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.wrap-up-container .slds-text-heading_large {
+    color: #1589ee;
+    font-size: 3rem;
+    font-weight: bold;
+    margin: 1rem 0;
+}
+
+.wrap-up-container .slds-text-heading_medium {
+    color: #16325c;
+    margin-bottom: 1rem;
+}
+
+.wrap-up-container .slds-text-body_regular {
+    color: #54698d;
+}
+/* .availability-radio {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lightning-radio-group {
+    flex: 1;
+} */
+
+/*
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-circle {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    background-color: grey;
+}
+
+.status-text {
+    font-size: 14px;
+    color: black;
+}
+
+*/

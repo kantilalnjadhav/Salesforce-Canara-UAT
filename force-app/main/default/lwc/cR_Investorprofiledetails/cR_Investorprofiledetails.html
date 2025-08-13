@@ -1,0 +1,74 @@
+<template>
+    <div class="slds-m-around_medium">
+    <lightning-card>
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </template>
+        <template if:false={isLoading}>
+            <div class="slds-grid slds-wrap slds-gutters">
+        <!-- <lightning-tabset> -->
+            <!-- Tab for Investor Details -->
+            <!-- <lightning-tab label="Investor Details"> -->
+                <div class="slds-col slds-size_1-of-2">
+                <lightning-card title="Investor Details">
+                <template if:true={investorDetailsData.length}>
+                    <!-- <table class="slds-table slds-table_cell-buffer slds-table_bordered"> -->
+                        <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th style="    width: 40%;">Field</th>
+                                <th style="    width: 60%;">Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={investorDetailsData} for:item="detail">
+                                <tr key={detail.key}>
+                                    <td>{detail.field}</td>
+                                    <td>{detail.value}</td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </template>
+                <template if:false={investorDetailsData.length}>
+                    <p>No Investor Details available.</p>
+                </template>
+            <!-- </lightning-tab> -->
+             </lightning-card>
+             </div>
+
+            <!-- Tab for Investor Profile -->
+             <div class="slds-col slds-size_1-of-2">
+            <lightning-card title="Investor Profile">
+            <!-- <lightning-tab label="Investor Profile"> -->
+                <template if:true={investorProfileData.length}>
+                    <!-- <table class="slds-table slds-table_cell-buffer slds-table_bordered"> -->
+                        <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={investorProfileData} for:item="profile">
+                                <tr key={profile.key}>
+                                    <td style="width: 40%;">{profile.field}</td>
+                                    <td style=" width: 60%;">{profile.value}</td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </template>
+                <template if:false={investorProfileData.length}>
+                    <p>No Investor Profile available.</p>
+                </template>
+            <!-- </lightning-tab>
+        </lightning-tabset> -->
+         </lightning-card>
+                    </div>
+                     </div>
+         </template>
+    </lightning-card>
+     </div>
+</template>

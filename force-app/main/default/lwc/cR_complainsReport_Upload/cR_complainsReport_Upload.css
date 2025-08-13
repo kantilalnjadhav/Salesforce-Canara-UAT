@@ -1,0 +1,53 @@
+.custom-container{
+	color : black;
+}
+
+.center-title .slds-card__header-title {
+    text-align: center;
+    width: 100%;
+}
+.center-heading h1 {
+    text-align: center;
+    font-size: 1.5rem; /* Adjust font size as needed */
+    margin-bottom: 1rem; /* Add space between heading and card */
+    color: #1b5297; /* Optional: Adjust the color */
+}
+
+
+.custom-heading {
+    text-align: center;
+    font-size: 1.5rem; /* Increase font size */
+    /*font-weight: bold;  Make it bold if needed */
+    margin-top: 1rem; /* Add some spacing above if required */
+    color: #3e3e3e; /* Optional: Adjust text color */
+}
+.custom-line {
+    margin: 0.5rem auto; /* Center the line and add spacing */
+    width: 90%; /* Adjust width */
+    border: 1px solid #a8a2a2; /* Thick bold line with color */
+    border-radius: 1px; /* Optional: Make the line edges slightly rounded */
+}
+.custom-label {
+    font-size: 12px !important;
+    width: 145px;
+}
+.button-gray{
+    background: darkgray;
+}
+.upload-button{
+    margin-left: -100px;
+    padding-top: 0;
+     margin-top: 0;
+}
+.file-name-display{
+    margin-left: 150px;
+     padding-top: 0.5rem;
+    padding-right: 20rem; 
+    white-space: nowrap;  
+    overflow: hidden;     
+     display: block;
+}
+.error-display{
+    margin-left: 120px;
+     margin-top: 0.01px;
+}

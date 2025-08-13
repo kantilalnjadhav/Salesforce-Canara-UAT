@@ -1,0 +1,15 @@
+.custom-container{
+	color : black;
+}
+.paddingComment{
+	padding-left: 40px;
+	padding-right: 40px;
+	padding-top: 10px;
+	padding-bottom: 10px;
+}
+.modalBodySpinner{
+    position: relative;;
+}
+:host {
+	--slds-c-textarea-sizing-height-min: 200px;
+}

@@ -1,0 +1,88 @@
+.layout-container {
+    display: flex;
+    justify-content: flex-end; /* Aligns the buttons to the right */
+    padding: 10px;
+}
+
+.custom-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #066afe69;
+    padding: 4px 10px 4px 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+	color: #0250d9;
+}
+
+.custom-button:hover {
+    background-color: #f0f5ff;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.custom-button:active {
+    background-color: #d6e4ff;
+}
+
+.button-container {
+    display: flex;
+    gap: 15px;
+    //justify-content: flex-end; /* Adds space between buttons */
+}
+
+.action-button {
+    width: auto;
+    height: 50px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.custom-modal h2 {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.slds-modal__content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.slds-backdrop_open {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+.modal-icon {
+    margin-right: 10px;
+}
+
+.button-with-icon {
+    padding-left: 10px;
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #066afe69
+}
+
+.icon-position {
+    /* Customize the icon size and positioning */
+    margin-right: 10px; /* Adds space between the icon and the button */
+}
+
+.radio-group {
+    display: flex;
+    gap: 15px; /* Adjust space between the radio buttons */
+    flex-direction: row; /* Arrange them in a row */
+}
+.modalBodySpinner{
+    position: relative;;
+}
+:host{
+        --slds-g-color-border-accent-1: #066afe00;
+}

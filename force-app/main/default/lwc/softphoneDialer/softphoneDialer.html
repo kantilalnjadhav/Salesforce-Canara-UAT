@@ -1,0 +1,85 @@
+<template>
+   
+    <div class="dialer-container">
+         
+        <div class="availability-container">
+            <!--<div class="toggle-container">
+                <label class="switch">
+                    <input type="checkbox" checked={isAvailable} onchange={handleToggleChange} />
+                    <span class="slider"></span>
+                </label>
+                <span class="toggle-label">{toggleLabel}</span>
+            </div>-->
+            <div class="status-picker-container">
+              <!--  <lightning-combobox name="status" value={selectedStatus} placeholder="Select Status" options={statusOptions} onchange={handleToggleChange}  class="status-picker">>
+
+                </lightning-combobox>-->
+                <lightning-combobox
+        name="status"
+        label="Status"
+        value={selectedStatus}
+        options={statusOptions}
+        onchange={handleToggleChange}
+        class="status-picker">
+    </lightning-combobox>
+
+            </div>
+            
+            <!-- Connection Status with Circle -->
+            <div class="connection-status">
+                <span class="status-circle" style={statusCircleStyle}></span>
+                <span class="status-text">{connectionStatus}</span>
+            </div>
+
+        </div>
+
+        <div class="dialed-number-container">
+            <!-- Country Code Picker -->
+            <!-- <lightning-combobox 
+                class="country-code-picker"
+                name="countryCode"
+                label=""
+                placeholder="Code"
+                value={selectedCountryCode}
+                options={countryCodeOptions}
+                onchange={handleCountryCodeChange}>
+            </lightning-combobox> -->
+
+            <!-- Dialed Number Input -->
+            <lightning-input 
+                class="dialed-number-input" 
+                type="text" 
+                placeholder="Enter a number" 
+                value={dialedNumber} 
+                onchange={handleInputChange}
+                variant="label-hidden">
+            </lightning-input>
+        </div>
+        <div class="number-pad">
+            <template for:each={buttons} for:item="button">
+                <button 
+                    key={button.label} 
+                    class="number-button" 
+                    data-value={button.label} 
+                    onclick={handleNumberClick}>
+                    {button.label}
+                </button>
+            </template>
+        </div>
+        <div class="call-action">
+            <button class="call-button" onclick={handleCall}>
+                <!-- Use Lightning Icon -->
+                <lightning-icon 
+                    icon-name="utility:call" 
+                    alternative-text="Call" 
+                    size="small" 
+                    variant="inverse">
+                </lightning-icon>
+            </button>
+        </div>
+        
+        
+    </div>
+ 
+   
+</template>

@@ -1,0 +1,190 @@
+<template>
+    
+       <lightning-card>
+         <div class="slds-p-left_small slds-p-right_medium slds-p-bottom_small slds-grid slds-grid_align-spread slds-align-center">
+            <!-- Left side: Icon + Label -->
+            <div class="slds-grid slds-grid_vertical-align-center slds-align-center">
+                <lightning-icon icon-name="standard:search" size="small" class="slds-m-right_small"></lightning-icon>
+                <span style="color: #03234d; font-size: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                    Search
+                </span>
+            </div>
+
+            <!-- Right side: Button Group -->
+            <lightning-button-group>
+                <lightning-button label="Investor Search" variant={investorButtonVariant} onclick={showInvestorSearch}></lightning-button>
+                <lightning-button label="Distributor Search" variant={distributorButtonVariant} onclick={showDistributorSearch}></lightning-button>
+            </lightning-button-group>
+        </div>
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            </template>
+             <template if:true={isInvestorSearch}>
+            <template if:true={tabpage}>
+                <div class="slds-m-around_medium" style="min-height: 300px;">
+                    <lightning-tabset variant="scoped" class="slds-active">
+                        <!-- Direct Search Tab -->
+                        <lightning-tab label="Direct Search" icon-name="standard:search">
+                            <div class="slds-grid slds-gutters slds-wrap">
+                                <div class="slds-col slds-size_1-of-2 slds-grid slds-align-middle">
+                                    <div class="slds-grow">
+                                        <lightning-input label="PAN" placeholder="Enter PAN" data-id="pan" type="text" disabled={isPanDisabled} onchange={handleInputChange}></lightning-input>
+                                    </div>
+                                </div>
+
+                                <!-- Account/Folio No field with radio button -->
+                                <div class="slds-col slds-size_1-of-2 slds-grid slds-align-middle">
+                                    <div class="slds-grow">
+                                        <lightning-input label="Folio No" placeholder="Folio No" type="text" data-id="folioNo" disabled={isFolioNoDisabled} onchange={handleInputChange}></lightning-input>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="slds-grid slds-gutters slds-m-top_x-small">
+
+                                <div class="slds-col slds-size_1-of-2 slds-grid slds-align-middle slds-m-top_small">
+                                    <div class="slds-grow">
+                                        <lightning-input label="Email" placeholder="Enter Email" type="email" data-id="email" disabled={isEmailDisabled} onchange={handleInputChange}></lightning-input>
+                                    </div>
+                                </div>
+
+                                <div class="slds-col slds-size_1-of-2 slds-grid slds-align-middle slds-m-top_small">
+                                    <div class="slds-grow">
+                                        <lightning-input label="Mobile" placeholder="Enter Mobile" type="tel" data-id="mobile" disabled={isMobileDisabled} onchange={handleInputChange}></lightning-input>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </lightning-tab>
+
+                        <lightning-tab label="Advanced Search" icon-name="standard:record_lookup">
+                            <div class="slds-grid slds-gutters slds-wrap">
+
+                                <div class="slds-col slds-size_1-of-2 slds-grid slds-align-middle">
+                                    <div class="slds-grow">
+                                        <lightning-input label="Cheque Number" placeholder="Enter Cheque Number" type="text" data-id="chequeNumber" disabled={isChequeNumberDisabled} onchange={handleInputChange}></lightning-input>
+                                    </div>
+                                </div>
+
+                                <div class="slds-col slds-size_1-of-2 slds-grid slds-align-middle">
+                                    <div class="slds-grow">
+                                        <lightning-input label="Bank Account Number" placeholder="Enter Bank Account Number" type="text" data-id="bankAccount" disabled={isBankAccountDisabled} onchange={handleInputChange}></lightning-input>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="slds-grid slds-gutters slds-m-top_x-small">
+
+                                <div class="slds-col slds-size_1-of-2 slds-grid slds-align-middle slds-m-top_small">
+                                    <div class="slds-grow">
+                                        <lightning-input label="Bank Account Name" placeholder="Enter Bank Account Name" type="text" data-id="bankAccountName" disabled={isBankAccountNameDisabled} onchange={handleInputChange}></lightning-input>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-2 slds-grid slds-align-middle slds-m-top_small">
+                                    <div class="slds-grow">
+                                        <lightning-input label="IH Number" placeholder="Enter IH Number" type="text" data-id="ihNumber" disabled={isIhNumberDisabled} onchange={handleInputChange}></lightning-input>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </lightning-tab>
+                        <div class="slds-p-around_small">
+                        <div class="slds-grid slds-gutters slds-wrap slds-m-top_x-small">
+                            <div class="slds-col slds-size_1-of-2 slds-grid slds-gutters slds-align-middle slds-m-top_x-small">
+                                <div class="slds-col slds-size_1-of-2 slds-align-middle">
+                                    <lightning-button class="custombutton" label="Search" stretch=true variant="brand" onclick={handleSearch}></lightning-button>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-align-middle">
+                                    <lightning-button label="Reset" stretch=true class="slds-m-left_small custombutton" onclick={handleReset}></lightning-button>
+                                </div>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-align-middle slds-m-left_small slds-p-top_small">
+                                <div class=" slds-p-left_small ">
+                                <lightning-combobox
+                                    label="Folio Number"
+                                    placeholder="Select a folio to get more information"
+                                    options={folioOptions}
+                                    value={selectedFolio}
+                                    onchange={handleFolioChange}
+                                    disabled={isFolioDisabled}
+                                    variant="label-hidden">
+                                </lightning-combobox>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </lightning-tabset> 
+                    
+                </div>
+            </template>
+            </template>
+
+            <template if:true={isRecordPage}>
+            <template if:true={isInvestorSearch}>
+                <div class="slds-p-around_small">
+                    <lightning-tabset variant="scoped" class="slds-active">
+                        <lightning-tab label="Direct Search" icon-name="standard:search">
+                            <div class="slds-grid slds-gutters slds-wrap">
+                                <div class="slds-col slds-size_1-of-4">
+                                    <lightning-input label="PAN" placeholder="Enter PAN" type="text" data-id="pan" disabled={isPanDisabled} onchange={handleInputChange}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4">
+                                    <lightning-input label="Folio No" placeholder="Enter Folio No" type="text" data-id="folioNo" value={defFolio} disabled={isFolioNoDisabled} onchange={handleInputChange}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4">
+                                    <lightning-input label="Email" placeholder="Enter Email" type="email" data-id="email" disabled={isEmailDisabled} onchange={handleInputChange}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4">
+                                    <lightning-input label="Mobile" placeholder="Enter Mobile" type="tel" data-id="mobile" disabled={isMobileDisabled} onchange={handleInputChange}></lightning-input>
+                                </div>
+                            </div>
+                        </lightning-tab>
+                        <lightning-tab label="Advanced Search" icon-name="standard:record_lookup">
+                            <div class="slds-grid slds-gutters slds-wrap">
+                                <div class="slds-col slds-size_1-of-4">
+                                    <lightning-input label="Cheque Number" placeholder="Enter Cheque Number" type="text" data-id="chequeNumber" disabled={isChequeNumberDisabled} onchange={handleInputChange}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4">
+                                    <lightning-input label="Bank Account Number" placeholder="Enter Bank Account Number" type="text" data-id="bankAccount" disabled={isBankAccountDisabled} onchange={handleInputChange}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4">
+                                    <lightning-input label="Bank Account Name" placeholder="Enter Bank Account Name" type="text" data-id="bankAccountName" disabled={isBankAccountNameDisabled} onchange={handleInputChange}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4">
+                                    <lightning-input label="IH Number" placeholder="Enter IH Number" type="text" data-id="ihNumber" disabled={isIhNumberDisabled} onchange={handleInputChange}></lightning-input>
+                                </div>
+                            </div>
+                        </lightning-tab>
+                    </lightning-tabset>
+                    <div class="slds-grid slds-gutters slds-wrap slds-m-top_large">
+                        <div class="slds-col slds-size_1-of-4 slds-grid slds-align-center">
+                                <div class="slds-col slds-size_1-of-2 slds-align-middle">
+                                    <lightning-button class="custombutton" label="Search" stretch=true variant="brand" onclick={handleSearch}></lightning-button>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-align-middle">
+                                    <lightning-button label="Reset" stretch=true class="slds-m-left_small custombutton" onclick={handleReset}></lightning-button>
+                                </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                        </div>
+                        <div class="slds-col slds-size_2-of-4">
+                            <div class="slds-m-right_medium">
+                            <lightning-combobox
+                                label="Folio Number"
+                                placeholder="Select a folio to get more information"
+                                options={folioOptions}
+                                value={selectedFolio}
+                                onchange={handleFolioChange}
+                                disabled={isFolioDisabled}
+                                variant="label-hidden">
+                            </lightning-combobox>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+             </template>
+        </lightning-card>
+</template>

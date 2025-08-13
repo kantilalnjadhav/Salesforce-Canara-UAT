@@ -1,0 +1,214 @@
+<template>
+    <template if:true={isLoading}>
+		<lightning-spinner variant="brand" alternative-text="Loading"> </lightning-spinner>
+	</template>
+    <lightning-card>
+        <div class="slds-grid slds-grid_align-start slds-m-bottom_medium slds-wrap tops">
+            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                <lightning-combobox label="Year" options={yearOptions} value={selectedYear} onchange={handleYearChange}>
+                </lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                <lightning-combobox label="Month" options={monthOptionsData} value={selectedMonth}
+                    onchange={handleMonthChange}>
+                </lightning-combobox>
+            </div>
+        </div>
+        <div class="slds-grid slds-grid_align-start slds-m-bottom_medium">
+            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                <lightning-combobox label="View Type" options={viewTypeOptions} value={selectedViewType}
+                    onchange={handleViewTypeChange}>
+                </lightning-combobox>
+                <!-- </div> -->
+            </div>
+            <!-- <div class="slds-grid slds-grid_align-start slds-m-bottom_medium"> -->
+            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                <lightning-combobox label="Branch" options={allBranchOptions} value={picklistBranch}
+                    onchange={handleSelectedbranchValue}>
+                </lightning-combobox>
+            </div>
+        </div>
+        <div class="slds-grid slds-grid_align-center">
+            <div class="slds-col">
+                <lightning-button label="Search" variant="brand" onclick={handleSearch}>
+                </lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+    <template if:true={isValidUser}>
+
+        <div class="legend-section">
+            <div class="legend-itemd">
+                <span class="indicator black-indicator"></span>
+                <span class="ellipse red-ellipse"></span> Pending
+            </div>
+            <div class="legend-itemb">
+                <span class="indicator yellow-indicator"></span>
+                <span class="ellipse yellow-ellipse"></span> Submitted
+            </div>
+            <div class="legend-itema">
+                <span class="indicator red-indicator"></span>
+                <span class="ellipse red-ellipse"></span> Rejected
+            </div>
+             <div class="legend-iteme">
+                <span class="indicator brown-indicator"></span>
+                <span class="ellipse brown-ellipse"></span> Zonal Approved
+            </div>
+            <div class="legend-itemc">
+                <span class="indicator green-indicator"></span>
+                <span class="ellipse green-ellipse"></span> Approved
+            </div>
+            
+            
+
+        </div>
+
+
+        <lightning-card>
+            <div class="check-head">
+                <h4 class="branch-head">Branch Checklist Report</h4>
+                <div class="button-container">
+                    <!--<lightning-button label="Download" variant="brand" onclick={saveApprovedReport}></lightning-button>-->
+                    <lightning-button label="Approve All" class="Approve-al" variant="brand" onclick={handleApproveAll}
+                        disabled={isApproveAllDisabled}>
+                    </lightning-button>
+                    <div class="sp-ce">
+                        <lightning-button label="Send Back To Branch" variant="brand" onclick={openRejectModal}
+                            disabled={ShowrejectButton}>
+                        </lightning-button>
+                    </div>
+                    <div class="sp-ce">
+                        <lightning-button label="Email BSP Report" variant="brand" onclick={openReportModal} disabled={showEmailBSPReport}>
+                        </lightning-button>
+                    </div>
+                    <template if:true={showDownloadReport}>
+                    <div class="sp-ce">
+                        <lightning-button label="Download Report" variant="brand" onclick={hanldecsvMail} >
+                        </lightning-button>
+                    </div>
+                    </template>
+                    <template if:true={unblockButtonView}>
+                        <template if:true={ShowUnblockButton}>
+                            <lightning-button label="Unblock" variant="brand" onclick={openunblockModal}>
+                            </lightning-button>
+                        </template>
+                    </template>
+                </div>
+            </div>
+            <div class=" r">
+                <div class="slds-table_edit_container">
+                    <div class="custom-scroll-container">
+                        <div class="custom-scroll">
+                            <table
+                                class="custom-table table-y-scroll slds-table_col-bordered  borderd slds-table_bordered">
+                                <thead>
+                                    <tr>
+                                        <th class="sticky-header">Question</th>
+                                        <template for:each={branchHeaders} for:item="branch">
+                                            <th style="height: 65px;
+      min-width: 200px; 
+      background:#d1e5ff;
+      position: sticky;
+      padding-left: 12px;
+      top: 0;
+       z-index: 1;" key={branch.name} class={branch.class}>
+                                                {branch.name}
+                                                <lightning-icon icon-name="utility:preview" size="x-small"
+                                                    alternative-text="View" class="view-icon" data-id={branch.id}
+                                                    onclick={handleView}>
+                                                </lightning-icon>
+                                            </th>
+                                        </template>
+                                    </tr>
+                                </thead>
+                                <tbody class="ct-scroll">
+                                    <template for:each={tableData} for:item="row">
+                                        <tr key={row.question}>
+                                            <td class="wrap-text">{row.question}</td>
+                                            <template for:each={row.answers} for:item="answer">
+                                                <td key={answer.branch} class="answer-cell">
+                                                    <span>{answer.answer}</span>
+                                                </td>
+                                            </template>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+            <!-- <div class="slds-text-align_center">
+            <lightning-button label="Approve All" variant="brand" onclick={handleApproveAll}></lightning-button>
+            <lightning-button label="Reject" variant="destructive" onclick={openRejectModal}></lightning-button>
+        </div> -->
+        </lightning-card>
+
+        <template if:true={isopenRejectModal}>
+            <section class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-text-heading_medium">Reject Records</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-textarea label="Remarks" value={remarks} onchange={handleRemarksChange}>
+                        </lightning-textarea>
+                        <lightning-combobox label="Select Branch" placeholder="Select a branch" options={branchOptions}
+                            value={selectedBranch} onchange={handleBranchChange}>
+                        </lightning-combobox>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={closeRejectModal}></lightning-button>
+                        <lightning-button label="Confirm" variant="brand" onclick={handleReject}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+        <template if:true={isopenUnblockModal}>
+            <section class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    
+                    <header class="slds-modal__header">
+                        <h2 class="slds-text-heading_medium">Unblock Checklist</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-combobox label="Select Branch" placeholder="Select a branch"
+                            options={unblockBranches} value={selectedBranchtoUnblock} onchange={handleunblockBranches}>
+                        </lightning-combobox>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={closeRejectModal}></lightning-button>
+                        <lightning-button label="Confirm" variant="brand" onclick={handleunblock}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </template>
+      <template if:true={isopenEmailBSPReportModal}>
+            <section class="slds-modal slds-fade-in-open slds-modal_medium ">
+                <div class="slds-modal__container">
+                  
+                    <header class="slds-modal__header">
+                        <h2 class="slds-text-heading_medium">Email BSP Report</h2>
+                          
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+                        </button>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                       <c-c-r_-b-s-p-report-email picklist-options={picklistOptions} onclosemodal={closeModal} ></c-c-r_-b-s-p-report-email>
+
+                    </div>
+                    <!-- <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={closeRejectModal}></lightning-button>
+                        <lightning-button label="Confirm" variant="brand" onclick={handleunblock}></lightning-button>
+                    </footer> -->
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+</template>

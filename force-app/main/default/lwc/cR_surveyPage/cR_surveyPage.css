@@ -1,0 +1,510 @@
+.body {
+      font-family: "Josefin Sans", sans-serif;
+      margin: 0;
+       background-color: black;
+    }
+
+    .container {
+        margin: 0 auto;
+        background:linear-gradient(to bottom, #ffffff 0%, #c0e5e5 40%, #c0e5e5 60%, #ffffff 100%); /* gradient background */
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+    .banner {
+      min-height: 300px;
+      background: linear-gradient(to right, #A6EFEF, #A6EFEF);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      height: 30vh;
+     }
+
+    .canara1 {
+      width: 45%;
+      position: absolute;
+      top: 0;
+      height: auto;
+      right: 0;
+  }
+     .canara2{
+        position: absolute;
+        top: 6vh;
+        left: 3vh;
+        height: 40vh;
+        scale: 1.2;
+    }
+
+  .canara4 {
+    width: 40%;
+    float: right;
+    position: absolute;
+    z-index: 10000;
+    top: 5%;
+    right: 1%;
+  }
+
+    .canara3{
+      position: absolute;
+      right: 20%;
+      width: 37vh;
+  }
+
+    .canara5 {
+        position: absolute;
+        bottom: 2vh;
+        z-index: 100;
+        width: 33vh;
+        left: 4vh;
+    }
+    .footer {
+      font-family: "Josefin Sans", sans-serif;
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+    }
+.feedback-wrapper {
+  width: 75%;
+  margin: 40px auto;
+  background: transparent;
+}
+
+.feedback-section {
+  background-color: white;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05); /* subtle floating effect */
+  padding: 30px 40px;
+}
+
+.feedback-section h2 {
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.emoji-score-label {
+    font-size: 12px;
+    color: #5a5959;
+    margin-top: 10px;
+    margin-left: 16px;
+}
+
+.emoji-row {
+  display: flex;
+  justify-content: left;
+  gap: 30px;
+  font-size: 18px;
+}
+
+.emoji {
+  border-radius: 50px;
+  max-width: 60%;
+    height: auto;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.emoji:hover {
+  transform: scale(1.2);
+}
+
+.custom-footer {
+  background-color: #84E5E5;
+  color: #000;
+  padding: 20px;
+  margin: 0;
+ }
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 20px;
+  align-items: center;
+  background-color: #84e5e5;
+}
+
+/* Left side (QR + text) */
+.footer-left-grid {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-right-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-left,
+.footer-right {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-left p,
+.footer-right p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.whatsapp-icon {
+  color: #25D366;
+  margin-left: 8px;
+}
+
+.footer-right {
+  text-align: right;
+  scale: 1.5;
+  position: absolute;
+  left: 62%;
+  bottom: 9%;
+}
+.footer-left{
+  text-align: left;
+}
+.footer-bottom {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  color: #000;
+}
+
+.flex-center{
+  display: flex;
+  padding-bottom: 5px;
+  align-items: center;
+  justify-content: end;
+  grid-gap: 2px;
+
+}
+ .smiley-container{
+display: flex;
+  justify-content: left;
+  gap: 30px;
+  
+  padding-top: 25px;
+ }
+.question{
+	    font-size: 18px;
+}
+  .submit-button {
+      justify-content: center;
+    display: flex;
+    padding-top: 17px;
+    padding-bottom: 12px;
+}
+.smiley-icon {
+    /* width: 60px;
+    height: 60px; */
+     
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+}
+
+.smiley-icon:hover {
+    transform: scale(1.1);
+}
+
+.smiley-icon.selected {
+    filter: none; 
+}
+
+.fimg{
+  width: auto;
+  height: auto;
+}
+
+.submit-btn {
+  background: linear-gradient(to right, #99ECEC, #4ACAE1);
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  color: #000000;
+  font-family: "Josefin Sans", sans-serif;
+  width: 25%;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: opacity 0.3s ease;
+}
+ .soa-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* QR section */
+.soa-qr {
+  margin-right: 10px;
+}
+
+.soa-qr-img {
+  width: 150px;
+}
+
+/* Text section */
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.soa-text {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.whatsapp-icon-img {
+  margin-top: 10px;
+  max-width: 20%;
+}
+
+.canaras1,
+  .canaras2,
+  .canaras3,
+  .canaras4,
+  .canaras5{
+    scale: 2;
+    margin-right: 20px;
+  }
+
+:host{
+--lwc-borderRadiusMedium: 12px;
+}
+
+.rating-scale-info {
+  text-align: right;
+  font-size: 14px;
+  color: #555;
+  margin-right: 16px;
+  margin-top: 20px;
+  font-weight: 500;
+}
+.ft-custom .slds-grid {
+  flex-wrap: nowrap;
+  justify-content: space-around;
+}
+.ft-custom{
+  background: #ffffff;
+  border-top: 4px solid #a6efef;
+  border-bottom: 10px solid #a6efef;
+}
+
+
+@media only screen and (max-width: 768px) {
+  .banner {
+    min-height: 40px;
+    position: relative;
+    overflow: hidden;
+    height: 10vh;;
+  }
+    .canara5 {
+        position: absolute;
+        width: 30%;
+        scale: 0.8;
+        bottom: 10%;
+        left: 2%;
+}
+
+    .canara4 {
+        position: absolute;
+        width: 45%;
+        float: right;
+    }
+
+    .canara1 {
+        position: absolute;
+        scale: 2;
+        top: 60%;
+        right: 3%;
+    }
+
+    .canara2 {
+        position: absolute;
+        height: 100%;
+        scale: 2;
+        top: 40%;
+    }
+    .canara3{
+        position: absolute;
+        width: 25%;
+        float: right;
+        bottom: 10%;
+        scale: 1;
+        right: 20%;
+    }
+
+  .feedback-section {
+    padding: 5px;
+  }
+
+  .smiley-container {
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: left;
+    margin-left: 40px;
+    scale: 1.2;
+  }
+
+  .submit-button {
+    padding: 15px 0;
+  }
+
+  .submit-btn {
+    background: linear-gradient(to right, #99ECEC, #4ACAE1);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    color: #000000;
+    font-family: "Josefin Sans", sans-serif;
+    width: 70%;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: opacity 0.3s ease;
+  }
+
+  .custom-footer {
+    padding: 3px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    grid-template-columns: 1fr;
+  }
+
+ 
+  .footer-right-grid {
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-left-grid {
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+  }
+
+  .footer-left,
+  .footer-right {
+    min-width: 100%;
+    text-align: center;
+    font-size: 12px;
+  }
+
+  .footer-right {
+    text-align: center;
+    scale: 1;
+    position: static;
+  }
+
+  .footer-bottom {
+    margin: 20px;
+  }
+
+  .flex-center {
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .question {
+    font-size: 12px;
+  }
+
+  .emoji {
+    max-width: 20px;
+  }
+
+  lightning-textarea {
+    width: 100%;
+  }
+  .canaras1,
+  .canaras2,
+  .canaras3,
+  .canaras4,
+  .canaras5{
+    scale: 1.5;
+  }
+.soa-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .soa-qr-img {
+    width: 100px;
+  }
+
+  .whatsapp-icon-img {
+    transform: scale(1.2);
+    margin: 10px;
+  }
+
+  .soa-text-wrapper {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .soa-text {
+    font-size: 12px;
+  }
+  .feedback-wrapper {
+    width: 100%;
+    margin: 0;
+  }
+
+  .feedback-section {
+    border-radius: 0;
+    box-shadow: none;
+    padding: 10px;
+  }
+
+  .emoji-score-label {
+      font-size: 7px;
+      color: #5a5959;
+      margin-top: 5px;
+      margin-left: 9px;
+  }
+
+  .rating-scale-info {
+    text-align: right;
+    font-size: 10px;
+    color: #555;
+    margin-right: 10px;
+    margin-top: 5px;
+    font-weight: 500;
+}
+  .ft-custom .slds-grid {
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .ft-custom .slds-grid > .slds-col {
+    width: 100% !important;
+    max-width: none;
+    margin-bottom: 20px;
+  }
+
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Average_Speed_of_Answering__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+  ISBLANK(  Average_Speed_of_Answering_Seconds__c ),
+  &quot;00:00:00&quot;,
+  LPAD(TEXT(FLOOR(Average_Speed_of_Answering_Seconds__c / 3600)), 2, &quot;0&quot;) &amp; &quot;:&quot; &amp;
+  LPAD(TEXT(FLOOR(MOD(Average_Speed_of_Answering_Seconds__c , 3600) / 60)), 2, &quot;0&quot;) &amp; &quot;:&quot; &amp;
+  LPAD(TEXT(MOD(Average_Speed_of_Answering_Seconds__c , 60)), 2, &quot;0&quot;)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Average Speed of Answering</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

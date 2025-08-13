@@ -1,0 +1,100 @@
+<template>
+    <!-- <lightning-card title="Edit Selected Records">
+        <template if:true={records}>
+            <lightning-datatable
+                key-field="Id"
+                data={records}
+                columns={columns}
+                draft-values={draftValues}
+                onsave={handleSave}
+                oncancel={handleCancel}
+                hide-checkbox-column>
+            </lightning-datatable>
+        </template>
+   
+        <template if:true={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+    </lightning-card> -->
+    
+     <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <!--<lightning-button-icon
+                            icon-name="utility:close"
+                            alternative-text="Close"
+                            class="slds-modal__close"
+                            onclick={closeModal}>
+                        </lightning-button-icon>-->
+                <h2 class="slds-text-heading_medium">Mass Case Closure</h2>
+            </header>
+          
+            <div class="slds-modal__content slds-p-around_medium">
+                
+        <template if:false={submitted}>
+           
+        <template if:true={records}>
+            <div>
+            <lightning-datatable
+                key-field="Id"
+                data={records}
+                columns={columns}
+                hide-checkbox-column>
+            </lightning-datatable>
+            </div>
+       
+           
+                <lightning-record-edit-form object-api-name="Case"  onsubmit={handleSubmit}
+                    record-type-id={recordTypeid}>
+
+                    <div class="slds-grid slds-wrap slds-gutters slds-p-top_x-small">
+                        <!-- Left Column -->
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CR_Type_of_Callers__c"  required></lightning-input-field>
+                            <lightning-input-field field-name="Type" required></lightning-input-field>
+                            <lightning-input-field field-name="CR_Issue_Type__c" required></lightning-input-field>
+                            <lightning-input-field field-name="CR_Description__c" required></lightning-input-field>
+                        </div>
+                        <!-- right Column -->
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CR_Source_of_Complaint__c" required></lightning-input-field>
+                            <lightning-input-field field-name="CR_SEBI_Categorization__c" required></lightning-input-field>
+                            <lightning-input-field field-name="CR_Error_Type__c" required></lightning-input-field>
+                        </div>
+                    </div>
+                    <template if:false={error}>
+                    <div class="slds-grid slds-grid_align-end slds-m-top_medium">
+                        <lightning-button class="slds-m-right_small" variant="neutral" label="Cancel"
+                            onclick={closeModal}>
+                        </lightning-button>
+                        <lightning-button variant="brand" type="submit" label="Save">
+                        </lightning-button>
+                    </div>
+                    </template>
+                </lightning-record-edit-form>
+            
+        </template>
+       
+           <template lwc:if={error}>
+            <p class="error">
+                {error}
+            </P>
+            <div class="slds-grid slds-grid_align-end slds-m-top_medium">
+                        <lightning-button class="slds-m-right_small" variant="neutral" label="Cancel"
+                            onclick={closeModal}>
+                        </lightning-button>
+            </div>
+           </template>
+        </template>
+           <template if:true={submitted}>
+        
+                 <c-c-r_flow-success-screen></c-c-r_flow-success-screen>
+         
+           </template>
+           </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open">
+
+    </div>
+</template>

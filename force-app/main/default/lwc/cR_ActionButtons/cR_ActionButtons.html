@@ -1,0 +1,15 @@
+<template>
+    <div class="layout-container">
+        <div class="button-container">
+            <button class="custom-button" onclick={externalSpecialistButtonClick}>
+                <lightning-icon icon-name="custom:custom15" size="medium" class="icon-position"></lightning-icon>
+                <span>External Specialist</span>
+            </button>
+            
+            <c-c-r_-quick-kill record-id={recordId}></c-c-r_-quick-kill>
+        </div>
+    </div>
+    
+    <c-c-r_-external-specialist record-id={recordId}></c-c-r_-external-specialist>
+
+</template>

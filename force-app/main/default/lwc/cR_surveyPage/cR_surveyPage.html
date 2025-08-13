@@ -1,0 +1,150 @@
+<template>
+  <div class="container">
+    <div class="feedback-wrapper">
+      <div class="banner">
+        <img class="canara5" src={caption}/>
+        <img class="canara4" src={logo}/>
+        <img class="canara1" src={canara1}/>
+        <img class="canara2" src={canara2}/>
+        <img class="canara3" src={canara3}/>
+      </div>
+
+      <div class="feedback-section">
+
+
+        <template if:false={showSuccess}>
+          <div class="rating-scale-info">
+            1 = Not likely | 5 OR 10 = Likely
+          </div>
+          <template for:each={surveyQuestions} for:item="question">
+            <div key={question.Id} class=" slds-m-around_small question">
+              <p style="margin-top: 40px;">{question.CR_order__c}. {question.CR_Question__c}</p>
+
+              <template if:true={question.starinputType}>
+
+                <div class="smiley-container">
+
+                  <template for:each={question.starArray} for:item="scoreObj">
+                    <div key={scoreObj.value} class={scoreObj.class} data-id={question.Id} data-value={scoreObj.value}
+                      onclick={handleSmileyClick}>
+                      <img src={scoreObj.iconUrl} alt="emoji" class="emoji" />
+                      <div class="emoji-score-label">{scoreObj.value}</div>
+
+                    </div>
+                  </template>
+                </div>
+              </template>
+
+              <template if:true={question.scoreinputType}>
+                <div class="smiley-container">
+                  <template for:each={question.scoreArray} for:item="scoreObj">
+                    <div key={scoreObj.value} class={scoreObj.class} data-id={question.Id} data-value={scoreObj.value}
+                      onclick={handleScoreClick}>
+                      <img src={scoreObj.iconUrl} alt="emoji" class="emoji" />
+                      <div class="emoji-score-label">{scoreObj.value}</div>
+                    </div>
+                  </template>
+                </div>
+              </template>
+
+              <template if:true={question.textinputType}>
+                <lightning-textarea data-id={question.Id} value={question.selectedValue} onchange={handleTextChange}>
+                </lightning-textarea>
+              </template>
+            </div>
+
+          </template>
+          <div class="submit-button">
+            <button label="Submit Survey" variant="brand" class="submit-btn" onclick={handleSubmit}>Submit Feedback</button>
+          </div>
+
+        </template>
+        <template if:true={showSuccess}>
+          <div class="success-message" style="text-align:center; padding: 1px;">
+            <img src={submittedimg} alt="Success" width="400" height="400" />
+          </div>
+        </template>
+
+
+      </div>
+
+      <div class="ft-custom">
+        <lightning-layout multiple-rows class="slds-wrap slds-grid_align-center" style="width: 100%;">
+
+          <!-- Column 1 -->
+          <lightning-layout-item size="12" medium-device-size="3" padding="around-small"
+            style="flex: 1 1 0; box-sizing: border-box;">
+            <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+              <img class="canara6" src={canaralogo} style="width: 50px;" />
+              <p>
+                For any inquiries, please contact us:<br>
+                    Investor Desk: 1800 209 2726<br>
+                    Partner Desk: 92400 36161<br>
+                <span style="font-size: 12px;">Email us: <span style="color: #74c4c4;">crmf@canararobeco.com</span></span><br>
+                <span style="font-size: 12px;">Website: <span style="color: #74c4c4;">www.canararobeco.com</span></span>
+              </p>
+            </div>
+          </lightning-layout-item>
+
+          <!-- Column 2 -->
+          <lightning-layout-item size="12" medium-device-size="3" padding="around-small"
+            style="flex: 1 1 0; box-sizing: border-box;">
+            <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+              <img class="canara6" src={tics} style="width: 50px;" />
+              <div style="display: flex; margin-top: 12px; gap: 8px; justify-content: center; align-items: center;">
+                <img class="canara6" src={qrc} style="width: 70px;" />
+                <p style="text-align: left; padding-top: 3px;">
+                  Scan the QR code to <br>
+                        download the new Canara<br>
+                        Robeco Investor Mobile App
+                </p>
+
+              </div>
+              <div class="slds-grid slds-gutters_small slds-m-top_small" style="justify-content: center;">
+                <img class="canara6" src={play1} style="width: 100px;" />
+                <img class="canara6" src={ios2} style="width: 80px;" />
+              </div>
+            </div>
+          </lightning-layout-item>
+
+          <!-- Column 3 -->
+          <lightning-layout-item size="12" medium-device-size="3" padding="around-small"
+            style="flex: 1 1 0; box-sizing: border-box;">
+            <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+              <img class="canara6" src={whts} style="width: 50px;" />
+              <p>
+                To stay up to date with your mutual fund investments, connect with us on WhatsApp.
+                Send us a "Hi" on 9289222157 from your registered mobile number to have your queries answered.
+              </p>
+
+            </div>
+          </lightning-layout-item>
+
+          <!-- Column 4 -->
+          <lightning-layout-item size="12" medium-device-size="3" padding="around-small"
+            style="flex: 1 1 0; box-sizing: border-box;">
+            <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+              <img class="canara6" src={flw} style="width: 50px;" />
+
+              <div class="slds-m-top_small" style="width: 100%;">
+                <template for:each={socialLinks} for:item="item">
+                  <div key={item.name}
+                    style="display: flex; align-items: flex-start; gap: 6px; margin-bottom: 6px; width: 100%;">
+                    <img src={item.icon} alt={item.name} style="width: 24px; flex-shrink: 0;" />
+                    <h6
+                      style="text-align: left; margin: 0;  word-break: break-word; white-space: normal; line-height: 1.4;">
+                      {item.name}
+                    </h6>
+                  </div>
+                </template>
+              </div>
+            </div>
+          </lightning-layout-item>
+
+        </lightning-layout>
+      </div>
+
+
+    </div>
+  </div>
+</template>

@@ -1,0 +1,173 @@
+<aura:component controller="SoftphoneController" implements="flexipage:availableForAllPageTypes,lightning:isUrlAddressable,lightning:utilityItem" access="global">
+
+    <aura:attribute name="supportsPopOut" type="Boolean" default="false" />
+    <!-- Inverstor search popup -->
+    <!-- <aura:attribute name="modalLib" type="Object"/>
+        <lightning:overlayLibrary aura:id="overlayLib"/>
+        <aura:attribute name="showInvestorSearchPopup" type="Boolean" default="false" /> -->
+    
+    <!-- <aura:if isTrue="{!v.showInvestorSearchPopup}"> 
+            <c:investorSearchPopup onopenmodal="{!c.openModal}" onclosemodal="{!c.closeModal}"></c:investorSearchPopup>
+        </aura:if> -->
+    
+    <!-- <lightning:messageChannel name="CRCallLogChannel__c" scope="APPLICATION" type="lightning:messageChannel" aura:id="messageChannel"/> -->
+    <!-- <lightning:messageChannel type="CRCallLogChannel__c" aura:id="messageChannel"/> -->
+    <!-- NEW: Added wrap-up related attributes -->
+    <aura:attribute name="messageChannel" type="Object" description="Channel for cross-tab communication" />
+    
+    <aura:attribute name="breakElapsedTime" type="Integer" default="0" />
+    <aura:attribute name="morningBreakElapsedTime" type="Integer" default="0" />
+    <aura:attribute name="eveningBreakElapsedTime" type="Integer" default="0" />
+    <aura:attribute name="morningBreakStartTime" type="Time" />
+    <aura:attribute name="eveningBreakStartTime" type="Time" />
+    <aura:attribute name="breakStartTime" type="Time" />
+    <aura:attribute name="eveningBreakInterval" type="String" />
+    <aura:attribute name="morningBreakInterval" type="String" />
+    <aura:attribute name="breakInterval" type="String" />
+    
+    
+    
+    <!-- Add attribute for interval tracking -->
+    <aura:attribute name="breakSyncInterval" type="Object"/>
+    
+    <!-- Add destroy handler -->
+    <aura:handler name="destroy" value="{!this}" action="{!c.onDestroy}"/>    
+    
+    <aura:attribute name="isRendered" type="Boolean" default="false"/>
+    
+    <aura:attribute name="showSipRefresh" type="Boolean" default="false"></aura:attribute>
+    <aura:attribute name="sipConnectedSince" type="Long"/>
+	<aura:attribute name="sipRefreshInterval" type="Object"/>
+    
+    
+    <aura:attribute name="ShowBusy" type="Boolean" default="false"></aura:attribute>
+    <aura:attribute name="showBreakTimer" type="Boolean" default="false"></aura:attribute>
+    <aura:attribute name="showMorningBreakTimer" type="Boolean" default="false"></aura:attribute>
+    <aura:attribute name="showEveningBreakTimer" type="Boolean" default="false"></aura:attribute>
+    <aura:attribute name="isInitialLoad" type="Boolean" default="true"/>
+    
+     <lightning:workspaceAPI aura:id="workspace"/>
+    
+    <aura:attribute name="isInWrapUp" type="Boolean" default="false"/>
+    <aura:attribute name="wrapUpTimeRemaining" type="Integer" default="60"/>
+    <aura:attribute name="wrapUpInterval" type="Object"/>
+    <aura:attribute name="holdCount" type="Integer" default="0" description="Tracks number of times call is put on hold"/>
+    
+    
+    <aura:attribute name="canAcceptCalls" type="Boolean" default="true"/>
+    
+   <!-- <aura:attribute name="callLogId" type="String" default="Unknown" />-->
+    <aura:attribute name="callLogId" type="String" />
+    
+    <aura:attribute name="ringStartTime" type="String" description="Stores when incoming call started ringing" />
+    <aura:attribute name="updateInterval" type="Integer" description="Stores interval ID for updating Talk End Time" />
+    <aura:attribute name="talkStartTime" type="String" description="Stores when when Talk is started" />
+    <aura:attribute name="holdStartTime" type="String" description="Stores when hold call started" />
+    
+    
+    <!-- Include JS SIP library -->
+    <ltng:require scripts="{!$Resource.JsSIP}" afterScriptsLoaded="{!c.onScriptsLoaded}" />
+    
+    <lightning:utilityBarAPI aura:id="utilitybar" />
+    <aura:attribute name="userSettings" type="Object" />
+    <aura:attribute name="mediaStream" type="Object" />
+    <aura:attribute name="isUserAvailable" type="Boolean" default="false" />
+    <aura:attribute name="callAnswered" type="Boolean" default="false" description="Flag to track if call was answered" />
+    
+    
+    <!-- Websocket data storage -->
+    <aura:attribute name="userAgent" type="Object"/>
+    <aura:attribute name="session" type="Object"/>
+    
+    <!-- User status and call status indicator data -->
+    <aura:attribute name="isConnected" type="Boolean" default="false" />
+    <aura:attribute name="connectionStatus" type="String" default="Connecting..." />
+    
+    <!-- Outgoing call variables -->
+    <aura:attribute name="startRing" type="Boolean" default="false"/>
+    <aura:attribute name="isOutgoingCall" type="Boolean" default="false" />
+    <aura:attribute name="inputNumber" type="Integer" />
+    <!-- <aura:attribute name="outgoingCallerIdentity" type="String" default="Unknown" /> -->
+    
+    <!-- Softphone variables -->
+    <aura:attribute name="isMuted" type="Boolean" default="false" />
+    <aura:attribute name="isHold" type="Boolean" default="false" />
+    <aura:attribute name="showDialer" type="Boolean" default="false" />
+    
+    <!-- Incoming call variables -->
+    <aura:attribute name="isIncomingCall" type="Boolean" default="false" />
+    <aura:attribute name="playCallTune" type="Boolean" default="false" />
+    <aura:attribute name="incomingCallerIdentity" type="String" default="Unknown" />
+    <aura:attribute name="callerTypeandLanguage" type="String" default="" />
+    
+    <!-- click to dial -->
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <aura:handler name="renderPanel" action="{!c.renderPanel}" />
+    <aura:registerEvent name="renderPanel" type="c:renderPanel" />
+    <aura:handler event="opencti:clickToDial" action="{!c.handleApplicationEvent}"/>
+    <aura:attribute name="isProcessing" type="Boolean" default="false"/>
+    
+    <aura:attribute name="displayName" type="String" default="Searching..." />
+    <aura:attribute name="callStatus" type="String" default="Idle" />
+    
+    <!-- User Interface -->
+    
+    <div class="slds-card">
+        <audio id="localAudio" style="width:200px" autoplay="true" muted="muted"></audio>
+        <audio id="remoteAudio" autoplay="true"></audio>
+        
+        <aura:if isTrue="{!v.startRing}">
+            <audio autoplay="true" loop="true">
+                <source src="{!$Resource.RingTone}" type="audio/wav" />
+            </audio>
+        </aura:if>
+        
+        <aura:if isTrue="{!v.playCallTune}">
+            <audio autoplay="true" loop="true">
+                <source src="{!$Resource.IncomingCallRing}" type="audio/mpeg" />
+            </audio>
+        </aura:if>
+        <!-- <p>Connection status: {!v.connectionStatus}</p>
+            <p>Call status: {!v.callStatus}</p> -->
+        
+        <aura:if isTrue="{!v.isOutgoingCall}">
+            <c:softphoneCallScreen outgoingCallNumber="{!v.inputNumber}" outgoingCallerName="{!v.displayName}" ondisconnectcall="{!c.disconnectOutgoingCall}" ontoggelmic="{!c.toggleMute}" ontoggelhold="{!c.toggleHold}"  aura:id="softphoneCallScreen"/>
+        </aura:if>
+        
+        <aura:if isTrue="{!v.showDialer}">
+            <c:softphoneDialer onmake_call="{!c.makeCall}" onmake_click_to_call="{!c.makeCall}" connectionStatus="{!v.connectionStatus}" isAvailable="{!v.isUserAvailable}" onchange_user_status="{!c.onChangeUserStatus}" aura:id="softphoneDialer"/>
+        </aura:if>
+        
+        <aura:if isTrue="{!v.isIncomingCall}">
+            <c:incomingCallScreen incomingCallNumber="{!v.incomingCallerIdentity}" incomingCallerName="{!v.displayName}" callerTypeandLanguage="{!v.callerTypeandLanguage}" ondisconnect_call="{!c.disconnectIncomingCall}" ontoggel_mic="{!c.toggleMute}" ontoggelhold="{!c.toggleHold}" onaccept_call="{!c.acceptIncomingCall}" onwrapup_start="{!c.handleWrapUpStart}" onwrapup_complete="{!c.handleWrapUpComplete}"/>
+        </aura:if>
+        <aura:if isTrue="{!v.isInWrapUp}">
+            <c:wrapUpScreen onwrapupcomplete="{!c.handleWrapUpComplete}" timeRemaining="60"/>
+        </aura:if>
+        <aura:if isTrue="{!v.showBreakTimer}">
+            <c:breakTimerScreen onendbreak="{!c.handleEndBreak}" aura:id="breakTimer"> </c:breakTimerScreen>
+            
+        </aura:if>
+        <aura:if isTrue="{!v.showMorningBreakTimer}">
+            <c:shortBreakMorningScreen onendmorningbreak="{!c.handlemorningEndBreak}" aura:id="shortMbreakTimer"> </c:shortBreakMorningScreen>
+            
+        </aura:if>
+        
+        <aura:if isTrue="{!v.showEveningBreakTimer}">
+            <c:shortBreakEveningScreen onendeveningbreak="{!c.handleEveningEndBreak}" aura:id="shortMbreakTimer"> </c:shortBreakEveningScreen>
+            
+        </aura:if>
+        
+        <aura:if isTrue="{!v.ShowBusy}">
+            <c:busyStatus onendBusy="{!c.handleEndBusy}"> </c:busyStatus>
+            
+        </aura:if>
+        
+        
+       <aura:if isTrue="{!v.showSipRefresh}">
+    <c:sipRefreshUtility onrefreshsip="{!c.handleSipRefresh}" aura:id="sipRefreshUtility" />
+</aura:if>
+        
+    </div>
+    
+</aura:component>

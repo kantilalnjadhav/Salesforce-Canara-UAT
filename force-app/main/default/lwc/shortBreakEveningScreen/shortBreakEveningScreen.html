@@ -1,0 +1,32 @@
+<template>
+    <div class="wrap-up-container slds-p-around_medium slds-align_absolute-center">
+        <div class="content-wrapper">
+            <!-- Header with icon -->
+            <div class="header-section">
+                <lightning-icon
+                    icon-name="standard:business_hours"
+                    size="small"
+                    class="timer-icon">
+                </lightning-icon>
+                <div class="title">Short Break - Evening</div>
+            </div>
+            
+            <!-- Timer section -->
+            <div class="timer-section">
+               <!-- <div class="time-label">Wrap-Up Time Remaining</div>-->
+                <div class={timerClass}>{formattedTime}</div>
+            </div>
+             <template if:true={isBreachTime}>
+                <div class="breach-warning">
+                    <p class="slds-text-color_error">Break Time Breach!</p>
+                </div>
+            </template>
+        <div class="button-section">
+                    <lightning-button variant="destructive" label="Resume"  onclick={handleEndBreak} class="slds-m-left_x-small"></lightning-button>
+
+                
+        </div>
+
+        </div>
+    </div>
+</template>

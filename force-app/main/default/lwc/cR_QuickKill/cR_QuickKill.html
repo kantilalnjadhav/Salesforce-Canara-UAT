@@ -1,0 +1,245 @@
+<template> 
+        <div class="button-container">
+            <button class="custom-button" onclick={openModal}>
+                <lightning-icon icon-name="standard:price_sheet" size="medium" class="icon-position"></lightning-icon>
+                <span>Quick Kill</span>
+            </button>
+        </div>
+        <template if:true={isRecordTypeModalOpen}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open ">
+                <div class="slds-modal__container">
+                    <!-- Modal Header -->
+                    <header class="slds-modal__header">
+                        <h2 class="slds-text-heading_medium">Select Record Type</h2>
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeRecordTypeModal}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+                        </button>
+                    </header>
+
+                    <!-- Modal Body -->
+                    <div class="slds-modal__content slds-p-around_x-small">
+                        <lightning-radio-group 
+                            name="recordTypeOptions"
+                            label="Choose Record Type"
+                            options={recordTypeOptions}
+                            value={selectedRecordTypeId}
+                            onchange={handleRecordTypeSelection}
+                            variant="label-inline"
+                            class="slds-p-around_x-small"
+                            required>
+                        </lightning-radio-group>
+                    </div>
+
+                    <!-- Modal Footer -->
+                    <footer class="slds-modal__footer">
+                        <lightning-button 
+                            variant="neutral" 
+                            label="Cancel" 
+                            onclick={closeRecordTypeModal}>
+                        </lightning-button>
+                        <lightning-button 
+                            variant="brand" 
+                            label="Next" 
+                            class="slds-m-left_small"
+                            onclick={proceedToQuickKillModal}>
+                        </lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+        <template if:true={isModalOpen}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium">
+                <div class="slds-modal__container">
+                    <!-- Modal Header -->
+                    <header class="slds-modal__header">
+                        <h2 class="slds-text-heading_medium">Quick Kill</h2>
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+                        </button>
+                    </header>
+                    
+                    <!-- Modal Body -->
+                    <div class="slds-modal__content slds-p-around_x-small modalBodySpinner">
+                        <template if:true={isSpinnerVisible}>
+                <lightning-spinner alternative-text="Loading" size="medium" variant="brand"></lightning-spinner>
+            </template>
+                        <lightning-record-edit-form 
+                            object-api-name="Case" 
+                            record-id={recordId} 
+                            onsuccess={handleSaveSuccess}>
+                            <lightning-messages></lightning-messages>
+                            <!--<div class="slds-grid slds-wrap">
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field 
+                                        field-name="AccountId" 
+                                        label="Investor"
+                                        value={effectiveValues.accountId}
+                                        data-name="AccountId">
+                                    </lightning-input-field>
+                                </div>
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                   <lightning-input-field 
+                                        field-name="ContactId" 
+                                        label="Contact"
+                                        value={effectiveValues.contactId}
+                                        data-name="ContactId">
+                                    </lightning-input-field>
+                                </div>
+                            </div>-->
+                            <lightning-combobox 
+                                label="Select Type" 
+                                value={selectedType} 
+                                options={typeOptions} 
+                                class="slds-p-around_x-small"
+                                onchange={handleTypeChange}
+                                data-name="selectType"
+                                required>
+                            </lightning-combobox>
+
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field 
+                                        field-name="Origin" 
+                                        label="Case Origin"
+                                        value={originToUse}
+                                        onchange={handleInputChange}
+                                        required
+                                        data-name="Origin">
+                                    </lightning-input-field>
+                                </div>
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                   <lightning-input-field 
+                                        field-name="CR_Type_of_Callers__c" 
+                                        label="Type of Caller"
+                                        value={typeCallerToUse}
+                                        onchange={handleInputChange}
+                                        required
+                                        data-name="TypeCaller">
+                                    </lightning-input-field>
+                                </div>
+                            </div> 
+                            <div class="slds-grid slds-wrap"> 
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field 
+                                        field-name="CR_Folio_Number__c" 
+                                        label="Folio Number"
+                                        value={inputFields.FolioNumber}
+                                        onchange={handleInputChange}
+                                        required
+                                        data-name="FolioNumber">
+                                    </lightning-input-field>
+                                </div>
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field 
+                                        field-name="SuppliedEmail" 
+                                        label="Email ID"
+                                        value={inputFields.EmailID} 
+                                        onchange={handleInputChange}
+                                        required
+                                        data-name="EmailID">
+                                    </lightning-input-field>
+                                </div>
+                              
+                            </div>       
+                        </lightning-record-edit-form>
+
+                        <template if:true={templateSOACGS}>
+                            <div class="slds-p-around_xx-small slds-align_absolute-center">
+                                    <lightning-radio-group 
+                                        name="radioGroup"
+                                        label="Radio Group"
+                                        options={radiobuttonoptions}
+                                        value={statementrange}
+                                        onchange={handleRadioChange}
+                                        data-name="radioGroup"
+                                        variant="label-hidden"
+                                        type="button"
+                                        required></lightning-radio-group>
+                            </div>
+                            <div class="slds-grid slds-wrap">
+                                <template if:false={isDateRangeDisabled}>
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input 
+                                        label="From Date" 
+                                        type="date" 
+                                        onchange={handleInputChange}
+                                        value={inputFields.FromDate} 
+                                        data-name="FromDate"
+                                        required>
+                                    </lightning-input>
+                                </div>
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input 
+                                        label="To Date" 
+                                        type="date" 
+                                        onchange={handleInputChange}
+                                        value={inputFields.ToDate}
+                                        data-name="ToDate"
+                                        required>
+                                    </lightning-input>
+                                </div>
+                                </template>
+                                    <div class="slds-p-around_x-small">
+                                    <lightning-datatable
+                                        key-field="Scheme"
+                                        data={allSchemeDetails}
+                                        columns={schemecolumns}
+                                        onrowselection={handleRowSelection}
+                                    >
+                                    </lightning-datatable>
+                                    </div>
+                            </div>
+                        </template>
+                        <template if:true={isICVisible}>
+                        <lightning-textarea 
+                            label="Internal Comments" 
+                            onchange={handleInputChange}
+                            value={comments}
+                            class="slds-p-around_x-small" 
+                            data-name="Comments"
+                            required>
+                        </lightning-textarea>
+                    </template>
+                    </div>
+
+                    <!-- Modal Footer -->
+                    <footer class="slds-modal__footer">
+                        <lightning-button 
+                            variant="neutral" 
+                            label="Cancel" 
+                            onclick={closeModal}>
+                        </lightning-button>
+
+                        <template if:true={isSOASelected}>
+                            <lightning-button 
+                                variant="neutral" 
+                                label="View Statement"
+                                class="slds-m-left_small"
+                                onclick={handleViewStatement}>
+                            </lightning-button>
+                    </template>
+                      <template if:true={isCGSSelected}>
+                            <lightning-button 
+                                variant="neutral" 
+                                label="View Statement"
+                                class="slds-m-left_small"
+                                onclick={handleCGSViewStatement}>
+                            </lightning-button>
+                    </template>
+                   
+
+                        <lightning-button 
+                            variant="brand" 
+                            label="Create" 
+                            class="slds-m-left_small" 
+                            onclick={createStatement}>
+                        </lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open">
+            
+            </div>
+        </template>
+</template>

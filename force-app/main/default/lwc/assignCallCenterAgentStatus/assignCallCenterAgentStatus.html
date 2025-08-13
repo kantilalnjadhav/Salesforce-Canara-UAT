@@ -1,0 +1,142 @@
+<template>
+    <lightning-card>
+    <!-- Custom header row -->
+ <div class="slds-grid slds-p-around_medium slds-grid_align-spread">
+        <div class="slds-col">
+            <h2 class="slds-text-heading_medium">Manage Agent Services</h2>
+            <br> </br>
+            <div class="slds-m-bottom_x-small">
+    <span class="msg">*</span>
+    <span class="msg-text">First Select Agent For Add,Remove And View Services</span>
+</div>
+            <!--<p class="msg">*</p><P>First Select Agent For Add,Remove And View Services </p>-->
+        </div>
+        
+        <div class="slds-col">
+            <div class="slds-grid slds-grid_align-end slds-gutters">
+                <div class="slds-col">
+                    <lightning-combobox
+                   
+                        value={statusCode}
+                        options={statusCodeOptions}
+                        onchange={handleStatusCodeChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col">
+                    <lightning-combobox
+                        placeholder="Select Services"
+                       value={serviceId}
+                        options={serviceIdOptions}
+                        onchange={handleServiceIdChange}
+                        disabled={isReadService}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-align-bottom">
+                    <lightning-button
+                        label="Apply"
+                        variant="brand"
+                        onclick={handleAgentStatus}>
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+    </div>
+   <!-- <div class="slds-p-around_medium">-->
+        <!-- Table: Select agents -->
+        <div class="slds-table_bordered slds-table_fixed-layout slds-table">
+        <lightning-datatable
+            key-field="PortId"
+            data={agentTableData}
+            columns={agentTableColumns}
+            onrowselection={handleRowSelection}
+            selected-rows={selectedAgentIds}>
+        </lightning-datatable>
+        </div>
+    <!--</div>-->
+    <template if:true={error}>
+        <div class="slds-text-color_error slds-p-top_small">{error}</div>
+    </template>
+</lightning-card>
+</template>
+
+
+<!--<template>
+    <template if:true={isLoading}>
+        <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+    </template>
+
+    <lightning-card title="Assign and Remove Call Center Agent Status">
+        <div class="slds-p-around_medium">
+           <div class="slds-grid slds-gutters slds-wrap">
+   
+    <div class="slds-col slds-size_6-of-12">
+        <lightning-dual-listbox
+            name="agentIds"
+            label="Agent"
+            source-label="Available"
+            selected-label="Selected"
+            options={agentOptions}
+            value={agentIds}
+            onchange={handleAgentIdsChange}
+            placeholder="Select Agent(s)">
+        </lightning-dual-listbox>
+    </div>
+
+    <div class="slds-col slds-size_6-of-12 slds-grid slds-align-middle">
+        <div class="slds-grid slds-gutters slds-col slds-wrap">
+         
+            <div class="slds-col slds-size_4-of-12">
+                <lightning-combobox
+                    label="Status Code"
+                    value={statusCode}
+                    options={statusCodeOptions}
+                    onchange={handleStatusCodeChange}>
+                </lightning-combobox>
+            </div>
+
+        
+            <div class="slds-col slds-size_4-of-12">
+                <lightning-combobox
+                    label="Service ID"
+                    value={serviceId}
+                    options={serviceIdOptions}
+                    onchange={handleServiceIdChange}
+                    disabled={isReadService}>
+                </lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_4-of-12 slds-align-bottom">
+    <lightning-button 
+        label="Agent Status" 
+        variant="brand" 
+        onclick={handleAgentStatus}>
+    </lightning-button>
+</div>
+              
+        </div>
+    </div>
+</div>
+
+        </div>
+
+       
+
+       
+        <template if:true={error}>
+            <div class="slds-text-color_error slds-p-top_small">{error}</div>
+        </template>
+
+      
+     
+            <div class="slds-m-top_large">
+                <lightning-card title="All Agents and Their Assigned Services">
+                    <lightning-datatable
+                        key-field="id"
+                        data={allAgentServices}
+                        columns={allAgentServicesColumns}
+                        hide-checkbox-column="true">
+                    </lightning-datatable>
+                </lightning-card>
+            </div>
+        
+    </lightning-card>
+</template>-->

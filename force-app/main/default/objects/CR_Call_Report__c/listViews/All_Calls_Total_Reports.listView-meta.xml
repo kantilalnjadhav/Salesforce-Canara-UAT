@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Calls_Total_Reports</fullName>
+    <columns>NAME</columns>
+    <columns>Date__c</columns>
+    <columns>Agent__c</columns>
+    <columns>Type__c</columns>
+    <columns>Date_Range__c</columns>
+    <columns>Total_Received_Calls__c</columns>
+    <columns>Total_IVR_Calls__c</columns>
+    <columns>Total_Answered_Calls__c</columns>
+    <columns>Total_Abandoned_Calls__c</columns>
+    <columns>Total_Outbound_Calls__c</columns>
+    <columns>IVR_Percent__c</columns>
+    <columns>Offered_Calls__c</columns>
+    <columns>AL_Percent__c</columns>
+    <columns>Abandoned_Percent__c</columns>
+    <columns>SL_Percent__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Agent__c</field>
+        <operation>equals</operation>
+    </filters>
+    <label>All Calls Total Reports</label>
+</ListView>
